@@ -1,83 +1,82 @@
-import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
 export function HomePage() {
 return (
-    <div className="w-full -mt-6"> {/* Ajuste para compensar el padding del main general */}
+    <div className="w-full -mt-6">
     
-      {/* HERO SECTION */}
-        <section className="relative bg-card text-card-foreground pt-3 md:pt-10 overflow-hidden border-b border-border">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center px-6 lg:px-12 gap-12">
-        
-          {/* Texto del Hero */}
-        <div className="py-6 md:py-8 z-10 space-y-4 md:space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border bg-background px-4 py-2 text-sm text-muted-foreground shadow-xs">
-            <Sparkles className="h-4 w-4 text-primary" />
-            Morpho, web dedicada a la asesoría de imagen y colorimetría
-            </div>
-
-            <div className="space-y-3">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading mb-3 leading-tight tracking-tight">
-                Nourish & <span className="text-primary">Transform</span>
-            </h1>
-            <p className="font-body text-muted-foreground text-base md:text-lg max-w-xl leading-relaxed">
-                Bienvenido a nuestro sistema de asesoría de imagen y colorimetría, donde te ayudamos a descubrir tu estilo personal y resaltar tu belleza única.
-            </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-3 pt-2">
-            <Button size="lg" className="group rounded-full px-8" asChild>
-                <Link to="events">
-                Ver especialidades
-                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-            </Button>
-
-            <Button size="lg" variant="outline" className="rounded-full px-8">
-                Crear especialidad
-            </Button>
-            </div>
-        </div>
-        
-          {/* Imagen Hero */}
-        <div className="relative h-[400px] md:h-[550px] w-full flex items-end justify-center">
-            <div className="absolute inset-0 bg-gradient-to-t from-card/40 to-transparent pointer-events-none z-10"></div>
+      {/* HERO SECTION - Estilo Editorial de Lujo */}
+        <section className="relative w-full h-[80vh] md:h-[85vh] min-h-[550px] overflow-hidden flex flex-col justify-end items-center text-center">
+            
+            {/* Imagen de fondo en HD, centrada y cubriendo todo el hero */}
             <img 
-            src="https://i.pinimg.com/736x/b3/94/ce/b394ced72b827cd6018eb50f0432f391.jpg" 
+            src="https://images.pexels.com/photos/7894422/pexels-photo-7894422.jpeg" 
             alt="Asesoría de imagen y colorimetría profesional" 
-            className="absolute inset-0 w-full h-full object-cover object-top rounded-t-2xl shadow-xl"
+            className="absolute inset-0 w-full h-full object-cover object-center"
             />
-        </div>
-        </div>
 
-        {/* BARRA DE ICONOS / CARACTERÍSTICAS (VEGAN, NON-TOXIC...) */}
+            {/* Capa de gradiente oscuro inferior para asegurar legibilidad del texto blanco */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none z-10"></div>
+
+            {/* Contenido centrado en la parte inferior */}
+            <div className="relative z-20 max-w-4xl w-full mx-auto px-6 pb-16 md:pb-24 space-y-4 text-white">
+                
+                {/* Subtítulo / Categoría pequeña en mayúsculas */}
+                <span className="text-xs md:text-sm tracking-[0.3em] uppercase font-light text-gray-300">
+                    Morpho &bull; Asesoría de Imagen
+                </span>
+
+                {/* Título principal elegante */}
+                <h1 className="text-4xl md:text-6xl lg:text-7xl font-heading tracking-tight text-white font-normal">
+                    Nourish & <span className="italic font-light text-gray-200">Transform</span>
+                </h1>
+
+                {/* Descripción breve centrada */}
+                <p className="font-body text-gray-200 text-sm md:text-base max-w-xl mx-auto leading-relaxed font-light">
+                    Bienvenido a nuestro sistema de asesoría de imagen y colorimetría, donde te ayudamos a descubrir tu estilo personal y resaltar tu belleza única.
+                </p>
+
+                {/* Botones de acción centrados */}
+                <div className="flex flex-col sm:flex-row justify-center items-center gap-4 pt-4">
+                    <Button size="lg" className="rounded-full px-8 bg-white text-black hover:bg-white/90 border-0 font-medium tracking-wide uppercase text-xs" asChild>
+                        <Link to="events">
+                            Ver especialidades
+                        </Link>
+                    </Button>
+
+                    <Button size="lg" variant="outline" className="rounded-full px-8 border-white/80 text-white hover:bg-white/10 hover:text-white bg-transparent font-medium tracking-wide uppercase text-xs">
+                        Crear especialidad
+                    </Button>
+                </div>
+            </div>
+        </section>
+
+        {/* BARRA DE ICONOS / CARACTERÍSTICAS */}
         <div className="bg-primary text-primary-foreground py-3.5 px-4 overflow-x-auto whitespace-nowrap scrollbar-none">
-        <div className="max-w-7xl mx-auto flex justify-between items-center text-xs tracking-[0.2em] uppercase font-medium opacity-95">
-            <span>ASESORÍA</span> &bull; 
-            <span>COLORIMETRÍA</span> &bull; 
-            <span>ESTILO ÚNICO</span> &bull; 
-            <span>ASESORÍA</span> &bull; 
-            <span>COLORIMETRÍA</span> &bull; 
-            <span>ESTILO ÚNICO</span> &bull; 
-            <span>ASESORÍA</span> &bull; 
-            <span>COLORIMETRÍA</span>
+            <div className="max-w-7xl mx-auto flex justify-between items-center text-xs tracking-[0.2em] uppercase font-medium opacity-95">
+                <span>ASESORÍA</span> &bull; 
+                <span>COLORIMETRÍA</span> &bull; 
+                <span>ESTILO ÚNICO</span> &bull; 
+                <span>ASESORÍA</span> &bull; 
+                <span>COLORIMETRÍA</span> &bull; 
+                <span>ESTILO ÚNICO</span> &bull; 
+                <span>ASESORÍA</span> &bull; 
+                <span>COLORIMETRÍA</span>
+            </div>
         </div>
-        </div>
-    </section>
 
       {/* SECCIÓN: SHOP COLLECTIONS */}
     <section id="shop" className="py-20 px-6 max-w-7xl mx-auto text-center">
         <h2 className="text-3xl md:text-4xl font-heading mb-12 text-foreground font-bold">
-        Shop Collections
+        Especialidades
         </h2>
         
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
         {[
-            { name: 'Cleansers', img: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=600&auto=format&fit=crop' },
-            { name: 'Serums', img: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=600&auto=format&fit=crop' },
-            { name: 'Moisturizers', img: 'https://images.unsplash.com/photo-1608248597359-974cb543f4f8?q=80&w=600&auto=format&fit=crop' },
-            { name: 'Toners', img: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=600&auto=format&fit=crop' }
+            { name: 'Colorimetria', img: 'https://images.pexels.com/photos/14299950/pexels-photo-14299950.jpeg' },
+            { name: 'Asesoría de Imagen', img: 'https://images.pexels.com/photos/8485856/pexels-photo-8485856.jpeg' },
+            { name: 'Presencia', img: 'https://images.pexels.com/photos/3765538/pexels-photo-3765538.jpeg' },
+            { name: 'Morfología', img: 'https://images.pexels.com/photos/5253463/pexels-photo-5253463.jpeg' }
         ].map((collection, idx) => (
             <a key={idx} href="#" className="group block">
             <div className="bg-muted aspect-square rounded-2xl overflow-hidden mb-4 shadow-sm relative">
@@ -104,7 +103,7 @@ return (
         
         <div className="bg-secondary text-secondary-foreground flex flex-col items-center justify-center text-center p-12 md:p-16">
         <h2 className="text-3xl md:text-5xl font-heading mb-6 italic font-normal tracking-wide">
-            NOURISHING <br /><span className="not-italic font-bold">Skincare</span>
+            No se <br /><span className="not-italic font-bold">Todavia</span>
         </h2>
         <Button asChild className="rounded-full uppercase tracking-widest text-xs px-8 py-6">
             <a href="#">SHOP NOW</a>
@@ -115,10 +114,10 @@ return (
       {/* SECCIÓN: LATEST ARRIVALS */}
     <section className="py-20 px-6 max-w-7xl mx-auto text-center">
         <h2 className="text-3xl md:text-4xl font-heading mb-4 text-foreground font-bold">
-        Latest Arrivals
+        Promociones
         </h2>
         <p className="font-body text-muted-foreground text-sm md:text-base max-w-2xl mx-auto mb-12 leading-relaxed">
-        Refresh your skincare routine with our latest arrivals! Discover hydrating moisturizers, vitamin-packed serums, balancing toners, and gentle cleansers—all designed to nourish, glow, and rejuvenate.
+        BLALLALALALALBLAAL
         </p>
     </section>
 

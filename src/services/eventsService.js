@@ -1,23 +1,25 @@
 const API_URL = import.meta.env.VITE_API_URL;
-export async function getEvents() {
+
+export async function getEspecialidades() {
     try {
-        const response = await fetch(`${API_URL}/events`);
+        const response = await fetch(`${API_URL}/especialidades`);
         if (!response.ok) {
             throw new Error();
         }
         return await response.json();
     } catch {
-        throw new Error("Error al obtener eventos");
+        throw new Error("Error al obtener las especialidades");
     }
 }
-export async function getEventById(id) {
+
+export async function getEspecialidadById(id) {
     try {
-        const response = await fetch(`${API_URL}/events/${id}`);
+        const response = await fetch(`${API_URL}/especialidades/${id}`);
         if (!response.ok) {
             throw new Error();
         }
         return await response.json();
     } catch {
-        throw new Error("No se pudo cargar el detalle del evento.");
+        throw new Error("No se pudo cargar el detalle de la especialidad.");
     }
 }

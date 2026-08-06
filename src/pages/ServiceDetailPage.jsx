@@ -19,11 +19,11 @@ import {
     CardTitle
 } from "../components/ui/card";
 import { Alert } from "../components/ui/alert";
-import { getEventById } from "../services/eventsService";
+import { getEspecialidadById } from "../services/eventsService";
 
 const IMAGE_URL = import.meta.env.VITE_IMAGE_URL;
 
-export function EventDetailPage() {
+export function ServiceDetailPage() {
     const { id } = useParams();
     const [event, setEvent] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -34,7 +34,7 @@ export function EventDetailPage() {
             try {
                 setLoading(true);
                 setError("");
-                const data = await getEventById(id);
+                const data = await getEspecialidadById(id);
                 if (!data) {
                     setEvent(null);
                     return;

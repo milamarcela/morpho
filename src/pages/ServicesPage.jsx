@@ -1,37 +1,37 @@
 import { useEffect, useState } from "react";
-import { EventList } from "../components/EventList";
-import { getEvents } from "../services/eventsService"; 
+import { SpecialtyList } from "../components/SpecialtyList";
+import { getEspecialidades } from "../services/eventsService"; 
 import { PageHeader } from "@/components/PageHeader";
 import { SearchBar } from "@/components/SearchBar";
 import { Sparkles, SearchX, Loader2 } from "lucide-react";
 
-export function EventsPage() {
-    const [events, setEvents] = useState([]);
+export function ServicesPage() {
+    const [specialties, setSpecialties] = useState([]);
     const [search, setSearch] = useState("");
 
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     
     useEffect(() => {
-        async function fetchEvents() {
+        async function fetchSpecialties() {
             try {
                 setLoading(true);
-                const data = await getEvents();
+                const data = await getEspecialidades();
                 console.log(data);
-                setEvents(data.data);
+                setSpecialties(data.data);
             } catch (error) {
-                console.error("Error al cargar eventos", error);
+                console.error("Error al cargar especialidades", error);
                 setError("Error al cargar las especialidades. Por favor, intenta de nuevo más tarde.");
             } finally {
                 setLoading(false);
             }
         }
-        fetchEvents();
+        fetchSpecialties();
     }, []);
 
-    // Filtrar eventos por título
-    const filteredEvents = events.filter((event) =>
-        event.title.toLowerCase().includes(search.toLowerCase())
+    // Filtrar especialidades por nombre
+    const filteredSpecialties = specialties.filter((specialty) =>
+        specialty.nombre.toLowerCase().includes(search.toLowerCase())
     );
 
     if (loading) {
@@ -72,7 +72,7 @@ export function EventsPage() {
                         </div>
                         
                         <div className="bg-primary/10 text-primary px-5 py-3 rounded-2xl border border-primary/20 text-center shrink-0">
-                            <span className="block text-2xl font-heading font-bold">{filteredEvents.length}</span>
+                            <span className="block text-2xl font-heading font-bold">{filteredSpecialties.length}</span>
                             <span className="text-xs uppercase tracking-wider font-sans font-medium">Disponibles</span>
                         </div>
                     </div>
@@ -85,7 +85,7 @@ export function EventsPage() {
                     <SearchBar value={search} onChange={setSearch} placeholder="Buscar especialidad..." />
                 </div>
 
-                {filteredEvents.length === 0 ? (
+                {filteredSpecialties.length === 0 ? (
                     <div className="flex flex-col items-center justify-center py-16 px-6 text-center rounded-2xl border border-dashed border-border bg-card/50">
                         <div className="h-12 w-12 rounded-full bg-muted flex items-center justify-center mb-4 text-muted-foreground">
                             <SearchX className="h-6 w-6" />
@@ -96,7 +96,7 @@ export function EventsPage() {
                         </p>
                     </div>
                 ) : (
-                    <EventList events={filteredEvents} />
+                    <SpecialtyList specialties={filteredSpecialties} />
                 )}
             </div>
         </div>
