@@ -8,7 +8,7 @@ export function SearchBar({ value, onChange }) {
                 <Search className="h-4 w-4" />
             </div>
             <Input
-                placeholder="Buscar evento..."
+                placeholder="Buscar ..."
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
                 className="pl-10 pr-4 py-6 bg-background border-border shadow-sm transition-all focus-visible:ring-2 focus-visible:ring-primary/30 hover:border-primary/50"

@@ -6,8 +6,8 @@ import App from './App.jsx'
 import { HomePage } from './pages/HomePage'
 import { ServicesPage } from './pages/ServicesPage'
 import { ServiceDetailPage } from './pages/ServiceDetailPage'
-/* import { CreateEventPage } from './pages/CreateEventPage' */
 import { OrganizerDetailPage } from './pages/OrganizerServicePage'
+import { AdminPage } from './pages/AdminPage'; // <-- Importamos AdminPage correctamente
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -17,11 +17,11 @@ createRoot(document.getElementById('root')).render(
           <Route path="/" element={<HomePage />} />
           <Route path="/events" element={<ServicesPage />} />
           <Route path="/events/:id" element={<ServiceDetailPage />} />
-         {/*  <Route path="/create" element={<CreateEventPage />} /> */}
           <Route path="/organizer/:id" element={<OrganizerDetailPage />} />
+          <Route path="/admin" element={<AdminPage />} />
+          <Route path="/admin/services" element={<AdminPage />} /> {/* <-- Apuntamos a AdminPage */}
         </Route>
       </Routes>
     </BrowserRouter>
   </StrictMode>,
 )
-

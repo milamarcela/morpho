@@ -45,7 +45,7 @@ return (
                     </Button>
 
                     <Button size="lg" variant="outline" className="rounded-full px-8 border-white/80 text-white hover:bg-white/10 hover:text-white bg-transparent font-medium tracking-wide uppercase text-xs">
-                        Crear especialidad
+                        Sobre nosotros
                     </Button>
                 </div>
             </div>
