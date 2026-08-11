@@ -7,7 +7,9 @@ import { HomePage } from './pages/HomePage'
 import { ServicesPage } from './pages/ServicesPage'
 import { ServiceDetailPage } from './pages/ServiceDetailPage'
 import { OrganizerDetailPage } from './pages/OrganizerServicePage'
-import { AdminPage } from './pages/AdminPage'; // <-- Importamos AdminPage correctamente
+import { AdminPage } from './pages/AdminPage'
+import { RegistroForm } from './pages/RegistroForm' 
+
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -15,11 +17,13 @@ createRoot(document.getElementById('root')).render(
       <Routes>
         <Route element={<App />}>
           <Route path="/" element={<HomePage />} />
-          <Route path="/events" element={<ServicesPage />} />
           <Route path="/events/:id" element={<ServiceDetailPage />} />
           <Route path="/organizer/:id" element={<OrganizerDetailPage />} />
           <Route path="/admin" element={<AdminPage />} />
-          <Route path="/admin/services" element={<AdminPage />} /> {/* <-- Apuntamos a AdminPage */}
+          <Route path="/admin/services" element={<AdminPage />} /> 
+          <Route path="/admin/services/:id" element={<AdminPage />} />
+          <Route path="/registro" element={<RegistroForm />} />
+          <Route path="/services-page" element={<ServicesPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

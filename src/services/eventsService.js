@@ -23,3 +23,15 @@ export async function getEspecialidadById(id) {
         throw new Error("No se pudo cargar el detalle de la especialidad.");
     }
 }
+
+export async function getServiciosActivos() {
+    try {
+        const response = await fetch(`${API_URL}/servicios/activos`);
+        if (!response.ok) {
+            throw new Error();
+        }
+        return await response.json();
+    } catch {
+        throw new Error("Error al obtener los servicios");
+    }
+}

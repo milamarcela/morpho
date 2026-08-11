@@ -40,19 +40,6 @@ export function Navbar() {
                     </h1>
                 </div>
 
-                {/* Rutas internas de navegación */}
-                <div className="hidden lg:flex items-center gap-1 rounded-full border border-border bg-card/70 p-1 shadow-sm">
-                    <NavLink to="/" className={linkClass}>
-                        Inicio
-                    </NavLink>
-                    <NavLink to="/events" className={linkClass}>
-                        Especialidades
-                    </NavLink>
-                    <NavLink to="/create" className={linkClass}>
-                        Crear cita
-                    </NavLink>
-                </div>
-
                 {/* ZONA DERECHA: Utilidades de Lujo */}
                 <div className="flex items-center gap-5 text-sm">
                     <button className="hover:opacity-75 transition-opacity" aria-label="Favoritos">
