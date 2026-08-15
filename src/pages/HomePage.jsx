@@ -101,10 +101,10 @@ export function HomePage() {
             {/* SECCIÓN: NUEVA FILOSOFÍA */}
             <section className="text-stone-600 body-font">
                 <div className="container px-5 py-24 mx-auto flex flex-wrap items-center">
-                    {/* Imagen derecha: Sage skincare */}
+            
                     <div className="lg:w-1/2 w-full mb-10 lg:mb-0 rounded-2xl overflow-hidden lg:order-2">
                         <img
-                            alt="Sage skincare jar with lid open"
+                            alt="Nueva filosofía de cuidado personal: piel y cabello saludables"
                             className="object-cover object-center h-[500px] lg:h-[500px] w-full"
                             src="https://images.pexels.com/photos/4465124/pexels-photo-4465124.jpeg"
                         />

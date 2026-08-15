@@ -1,80 +1,75 @@
-import { useEffect, useState } from "react";
-import { Moon, Sun, Menu, Search, Heart, User, ShoppingBag } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { NavLink, Link } from "react-router-dom";
+import { useState } from "react";
+import { Menu, X, Heart, User, ShoppingBag, Sun } from "lucide-react";
 
-export function Navbar() {
-    const [darkMode, setDarkMode] = useState(true);
-    
-    const linkClass = ({ isActive }) =>
-        isActive
-            ? "text-primary font-semibold"
-            : "rounded-full px-4 text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all";
+export function Navbar({ userRole = "Cliente" }) {
+    const [isOpen, setIsOpen] = useState(false);
 
-    useEffect(() => {
-        document.documentElement.classList.toggle("dark", darkMode);
-    }, [darkMode]);
-
-    function toggleTheme() {
-        setDarkMode((prev) => !prev);
-    }
+    const toggleMenu = () => {
+        console.log("¡Menú alternado! Nuevo estado:", !isOpen);
+        setIsOpen(!isOpen);
+    };
 
     return (
-        <header className="sticky top-0 z-50 border-b border-border/70 bg-background/80 backdrop-blur-xl">
-            <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-                
-                {/* ZONA IZQUIERDA: Menú desplegable y Buscador estilo editorial */}
-                <div className="flex items-center gap-6 text-xs uppercase tracking-[0.2em] font-light text-foreground">
-                    <button className="flex items-center gap-2 hover:opacity-75 transition-opacity">
-                        <Menu className="h-4 w-4" /> Menu
-                    </button>
-                    <button className="hidden md:flex items-center gap-2 hover:opacity-75 transition-opacity">
-                        <Search className="h-4 w-4" /> Search
-                    </button>
+        <>
+            {/* Barra de navegación superior */}
+            <header className="w-full flex items-center justify-between px-6 py-4 bg-black text-white relative z-50 border-b border-neutral-800">
+
+                {/* Botón de Menú (Conectado al estado) */}
+                <button
+                    onClick={toggleMenu}
+                    className="flex items-center gap-2 text-sm uppercase tracking-widest hover:text-neutral-300 transition-colors cursor-pointer"
+                >
+                    {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                </button>
+
+                {/* Logo central */}
+                <div className="text-xl font-bold tracking-widest">
+                    MORPHO <span className="font-light">STUDIO</span>
                 </div>
 
-                {/* ZONA CENTRAL: Logotipo de Marca Minimalista */}
-                <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center">
-                    <h1 className="text-lg md:text-xl font-semibold tracking-[0.3em] uppercase text-foreground">
-                        Morpho <span className="text-primary font-light">Studio</span>
-                    </h1>
+                {/* Iconos de la derecha (Favoritos, Usuario, Carrito, Tema) */}
+                <div className="flex items-center gap-5 text-neutral-300">
+                    <Heart className="h-5 w-5 cursor-pointer hover:text-white" />
+                    <User className="h-5 w-5 cursor-pointer hover:text-white" />
+                    <div className="flex items-center gap-1 cursor-pointer hover:text-white">
+                        <ShoppingBag className="h-5 w-5" />
+                        <span className="text-xs bg-white text-black rounded-full px-1.5 py-0.2 font-bold">0</span>
+                    </div>
+                    <Sun className="h-5 w-5 cursor-pointer hover:text-white" />
                 </div>
+            </header>
 
-                {/* ZONA DERECHA: Utilidades de Lujo */}
-                <div className="flex items-center gap-5 text-sm">
-                    <button className="hover:opacity-75 transition-opacity" aria-label="Favoritos">
-                        <Heart className="h-4 w-4" />
-                    </button>
+            {/* Menú Desplegable / Panel Lateral tipo Drawer */}
+            {isOpen && (
+                <div className="absolute top-16 left-0 w-full md:w-80 h-[calc(100vh-4rem)] bg-black text-white border-r border-neutral-800 shadow-2xl p-6 flex flex-col gap-6 z-40 transition-all duration-300">
+                    <div className="text-xs uppercase tracking-widest text-neutral-500 font-semibold">
+                        Navegación Principal
+                    </div>
 
-                    {/* Enlace de Perfil hacia el panel de administración corregido */}
-                    <Link to="/admin" className="hover:opacity-75 transition-opacity flex items-center" aria-label="Panel de Administrador">
-                        <User className="h-4 w-4" />
-                    </Link>
+                    <nav className="flex flex-col gap-4 text-lg">
+                        <a href="/" onClick={() => setIsOpen(false)} className="hover:text-neutral-400 transition-colors">
+                            Inicio
+                        </a>
+                        <a href="/citas" onClick={() => setIsOpen(false)} className="hover:text-neutral-400 transition-colors">
+                            Gestión de Citas
+                        </a>
+                        <a href="/servicios" onClick={() => setIsOpen(false)} className="hover:text-neutral-400 transition-colors">
+                            Servicios & Colorimetría
+                        </a>
 
-                    <button className="relative hover:opacity-75 transition-opacity" aria-label="Carrito">
-                        <ShoppingBag className="h-4 w-4" />
-                        <span className="absolute -top-1 -right-2 bg-primary text-primary-foreground text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
-                            0
-                        </span>
-                    </button>
-
-                    {/* Botón de Cambio de Tema */}
-                    <Button
-                        variant="outline"
-                        size="icon"
-                        onClick={toggleTheme}
-                        aria-label="Cambiar tema"
-                        className="rounded-full border-border bg-background hover:bg-accent hover:text-accent-foreground h-8 w-8"
-                    >
-                        {darkMode ? (
-                            <Sun className="h-4 w-4" />
-                        ) : (
-                            <Moon className="h-4 w-4" />
+                        {userRole === 'Administrador' && (
+                            <>
+                                <a href="/empleados" onClick={() => setIsOpen(false)} className="hover:text-neutral-400 transition-colors">
+                                    Empleados (Admin)
+                                </a>
+                                <a href="/agenda" onClick={() => setIsOpen(false)} className="hover:text-neutral-400 transition-colors">
+                                    Agenda Diaria (Admin)
+                                </a>
+                            </>
                         )}
-                    </Button>
+                    </nav>
                 </div>
-
-            </nav>
-        </header>
+            )}
+        </>
     );
 }

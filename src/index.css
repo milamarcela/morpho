@@ -6,38 +6,54 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #f1ece2;
-  --foreground: #241911;
-  --card: #ffffff;
-  --card-foreground: #241911;
-  --popover: #ffffff;
-  --popover-foreground: #241911;
-  --primary: #8a5d3d;
-  --primary-foreground: #ffffff;
-  --secondary: #bbc191;
-  --secondary-foreground: #1c130c;
-  --muted: #e7ded0;
-  --muted-foreground: #5a3e29;
-  --accent: #677423;
-  --accent-foreground: #ffffff;
-  --destructive: #6f4a31;
-  --border: #d3c4a4;
-  --input: #d3c4a4;
-  --ring: #8a5d3d;
-  --chart-1: #8a5d3d;
-  --chart-2: #677423;
-  --chart-3: #5a3e29;
-  --chart-4: #bbc191;
-  --chart-5: #f1ece2;
-  --sidebar: #e7ded0;
-  --sidebar-foreground: #241911;
-  --sidebar-primary: #8a5d3d;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #677423;
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #d3c4a4;
-  --sidebar-ring: #8a5d3d;
-  
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+
+  /* Primary: subí el toffee-brown apagado a un ciruela más saturado —
+     sigue leyéndose "editorial", pero ya no es café */
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+
+  /* Secondary: jade suave, más vivo que el oliva pálido anterior */
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+
+  /* Accent: mostaza dorada — cálido, de moda, funciona como resaltado */
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+
+  /* Destructive: ahora sí es rojo, no café */
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: #ffffff;
+
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+
+  /* Chart / estaciones de colorimetría — usa estos 4 como el swatch
+     de estación en badges de empleados, servicios y filtros */
+  --chart-1: oklch(0.87 0 0); /* Primavera cálida — coral */
+  --chart-2: oklch(0.556 0 0); /* Verano frío — orquídea suave */
+  --chart-3: oklch(0.439 0 0); /* Otoño cálido — terracota (mismo eje que tu toffee-brown) */
+  --chart-4: oklch(0.371 0 0); /* Invierno frío — zafiro, el único azul de la paleta */
+  --chart-5: oklch(0.269 0 0); /* General / sin clasificar — neutro cálido */
+
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+
   --shadow-2xs: 0px 4px 8px -1px rgb(36 25 17 / 0.05);
   --shadow-xs: 0px 4px 8px -1px rgb(36 25 17 / 0.05);
   --shadow-sm: 0px 4px 8px -1px rgb(36 25 17 / 0.10), 0px 1px 2px -2px rgb(36 25 17 / 0.10);
@@ -46,41 +62,51 @@
   --shadow-lg: 0px 4px 8px -1px rgb(36 25 17 / 0.10), 0px 4px 6px -2px rgb(36 25 17 / 0.10);
   --shadow-xl: 0px 4px 8px -1px rgb(36 25 17 / 0.10), 0px 8px 10px -2px rgb(36 25 17 / 0.10);
   --shadow-2xl: 0px 4px 8px -1px rgb(36 25 17 / 0.25);
+  --radius: 0.625rem;
 }
 
 .dark {
-  --background: #120d08;
-  --foreground: #f1ece2;
-  --card: #241911;
-  --card-foreground: #f1ece2;
-  --popover: #241911;
-  --popover-foreground: #f1ece2;
-  --primary: #b37a52;
-  --primary-foreground: #120d08;
-  --secondary: #3e4715;
-  --secondary-foreground: #f1ece2;
-  --muted: #241911;
-  --muted-foreground: #bbc191;
-  --accent: #677423;
-  --accent-foreground: #f1ece2;
-  --destructive: #6f4a31;
-  --border: #493221;
-  --input: #493221;
-  --ring: #b37a52;
-  --chart-1: #b37a52;
-  --chart-2: #99ad34;
-  --chart-3: #8a5d3d;
-  --chart-4: #bbc191;
-  --chart-5: #f1ece2;
-  --sidebar: #241911;
-  --sidebar-foreground: #f1ece2;
-  --sidebar-primary: #b37a52;
-  --sidebar-primary-foreground: #120d08;
-  --sidebar-accent: #3e4715;
-  --sidebar-accent-foreground: #f1ece2;
-  --sidebar-border: #493221;
-  --sidebar-ring: #b37a52;
-  
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: #120d08;
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+
+  --chart-1: oklch(0.87 0 0); /* Primavera */
+  --chart-2: oklch(0.556 0 0); /* Verano */
+  --chart-3: oklch(0.439 0 0); /* Otoño */
+  --chart-4: oklch(0.371 0 0); /* Invierno */
+  --chart-5: oklch(0.269 0 0); /* General */
+
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+
   --shadow-2xs: 0 1px 3px 0px rgb(0 0 0 / 0.3);
   --shadow-xs: 0 1px 3px 0px rgb(0 0 0 / 0.3);
   --shadow-sm: 0 1px 3px 0px rgb(0 0 0 / 0.4), 0 1px 2px -1px rgb(0 0 0 / 0.4);
@@ -93,7 +119,7 @@
 
 @theme inline {
   --font-heading: var(--font-sans);
-  --font-sans: var(--font-heading);
+  --font-sans: 'Geist Variable', sans-serif;
   --font-inter: var(--font-inter);
   --font-merriweather: var(--font-merriweather);
   --font-jetbrains-mono: var(--font-jetbrains-mono);
@@ -125,11 +151,11 @@
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
   --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-sidebar-accent-foreground);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Clases directas para tu paleta con sus respectivos matices */
+  /* Familias de color reutilizables (mismo patrón que ya usabas) */
   --color-forest-moss-DEFAULT: #677423;
   --color-forest-moss-100: #151807;
   --color-forest-moss-200: #2a2f0e;
@@ -184,6 +210,30 @@
   --color-deep-walnut-700: #b88864;
   --color-deep-walnut-800: #cfb098;
   --color-deep-walnut-900: #e7d7cb;
+
+  /* Nueva: familia berry (base del primary, ciruela editorial) */
+  --color-berry-DEFAULT: #9c3b63;
+  --color-berry-100: #200a15;
+  --color-berry-200: #40132a;
+  --color-berry-300: #611c3f;
+  --color-berry-400: #812854;
+  --color-berry-500: #9c3b63;
+  --color-berry-600: #b5668c;
+  --color-berry-700: #c98fac;
+  --color-berry-800: #ddb8c8;
+  --color-berry-900: #f1e0e6;
+
+  /* Nueva: familia sapphire (Invierno frío, el único azul de la paleta) */
+  --color-sapphire-DEFAULT: #2e5c8a;
+  --color-sapphire-100: #0a141f;
+  --color-sapphire-200: #14283f;
+  --color-sapphire-300: #1e3c5e;
+  --color-sapphire-400: #26497d;
+  --color-sapphire-500: #2e5c8a;
+  --color-sapphire-600: #5a83a8;
+  --color-sapphire-700: #86a7c2;
+  --color-sapphire-800: #b3cbdb;
+  --color-sapphire-900: #dfe9f2;
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
