@@ -8,11 +8,13 @@ import { ServicesPage } from './pages/ServicesPage'
 import { ServiceDetailPage } from './pages/ServiceDetailPage'
 import { OrganizerDetailPage } from './pages/OrganizerServicePage'
 import { AdminPage } from './pages/AdminPage'
+import { AuthProvider } from './components/AuthContext.jsx'
 
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter> 
+    <AuthProvider>
       <Routes>
         <Route element={<App />}>
           <Route path="/" element={<HomePage />} />
@@ -25,6 +27,7 @@ createRoot(document.getElementById('root')).render(
           <Route path="/services-page" element={<ServicesPage />} />
         </Route>
       </Routes>
+    </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
 )
