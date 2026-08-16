@@ -37,15 +37,37 @@ export async function getUsuarioAutenticado(token) {
 }
 
 export async function registrarCliente(datos) {
-    const response = await fetch(`${API_URL}/auth/registro`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(datos),
-    });
-    if (!response.ok) {
-        const data = await response.json().catch(() => ({}));
-        throw new Error(data?.message || "No se pudo completar el registro.");
+    let response;
+    try {
+        response = await fetch(`${API_URL}/usuarios/registro`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                nombre: datos.nombre,
+                primerApellido: datos.primerApellido || "",
+                segundoApellido: datos.segundoApellido || "",
+                correo: datos.correo || datos.email,
+                telefono: datos.telefono || "",
+                password: datos.password
+            }),
+        });
+    } catch {
+        throw new Error("No se pudo conectar con el servidor.");
     }
+
+    if (!response.ok) {
+        let mensaje = "No se pudo completar el registro.";
+        try {
+            const data = await response.json();
+            if (data?.message) mensaje = data.message;
+            if (data?.validationErrors && data.validationErrors.length > 0) {
+                mensaje = data.validationErrors.map(err => err.message).join(", ");
+            }
+        } catch {
+            // Error al parsear JSON de error
+        }
+        throw new Error(mensaje);
+    }
+
     return await response.json();
 }
-

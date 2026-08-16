@@ -25,7 +25,7 @@ createRoot(document.getElementById('root')).render(
           <Route path="/organizer/:id" element={<OrganizerDetailPage />} />
           <Route path="/admin" element={<AdminPage />} />
           <Route path="/login" element={<LoginPage />} /> 
-          <Route path="/register" element={<RegisterForm />} />
+          <Route path="/registro" element={<RegisterForm />} />
           <Route path="/admin/services" element={<AdminPage />} /> 
           <Route path="/admin/services/:id" element={<AdminPage />} />
           <Route path="/services-page" element={<ServicesPage />} />
