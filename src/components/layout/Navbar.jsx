@@ -13,7 +13,7 @@ import {
     UserPlus,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useAuth, ROLES } from "@/components/AuthContext";
+import { useAuth, ROLES } from "@/components/context/AuthContext";
 
 export function Navbar() {
     const { user, isAuthenticated, hasRole, logout } = useAuth();
@@ -303,12 +303,12 @@ export function Navbar() {
                     ) : (
                         <div className="flex flex-col gap-2 pt-1">
                             <Button asChild variant="outline" className="rounded-full">
-                                <Link to="/login" onClick={() => setMenuAbierto(false)}>
+                                <Link to="/src/components/pages/LoginPage.jsx" onClick={() => setMenuAbierto(false)}>
                                     Iniciar sesión
                                 </Link>
                             </Button>
                             <Button asChild className="rounded-full">
-                                <Link to="/registro" onClick={() => setMenuAbierto(false)}>
+                                <Link to="/src/components/pages/RegistroPage.jsx" onClick={() => setMenuAbierto(false)}>
                                     Registrarse
                                 </Link>
                             </Button>

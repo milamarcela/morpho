@@ -14,12 +14,16 @@ import {
     Lock,
     Loader2,
 } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card";
-import { Button } from "../components/ui/button";
-import { useCrud } from "../services/useCrud";
-import { ADMIN_SECTIONS } from "../services/adminSections";
-import { CrudFormModal } from "../pages/CrudFormModal";
+// Componentes UI (en src/components/ui/)
+import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
+import { Button } from "../ui/button";
+import { CrudFormModal } from "../ui/CrudFormModal";
 
+// Custom Hooks (en src/components/hooks/)
+import { useCrud } from "../hooks/useCrud";
+
+// Configuración (en src/components/lib/)
+import { ADMIN_SECTIONS} from "@/lib/adminSections.js";
 const ICONOS = {
     especialidades: Briefcase,
     servicios: Scissors,

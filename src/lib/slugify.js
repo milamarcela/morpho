@@ -1,4 +1,3 @@
-// utils/slugify.js
 export function slugify(str) {
 return str
     .normalize("NFD")

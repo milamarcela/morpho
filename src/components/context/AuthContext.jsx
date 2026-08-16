@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { login as loginRequest, getUsuarioAutenticado } from "@/services/authService";
+import { login as loginRequest, getUsuarioAutenticado } from "@/components/services/authService";
 
 export const ROLES = {
     ADMIN: "Administrador",

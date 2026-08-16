@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Building2, CalendarDays, MapPin } from "lucide-react";
-import { PageHeader } from "../components/PageHeader";
-import { Button } from "../components/ui/button";
+import { PageHeader } from "../PageHeader";
+import { Button } from "../ui/button";
 import {
     Card,
     CardContent,
     CardHeader,
     CardTitle,
-} from "../components/ui/card";
-import { Alert } from "../components/ui/alert";
+} from "../ui/card";
+import { Alert } from "../ui/alert";
 import { getOrganizerById } from "../services/organizersService";
 
 const IMAGE_URL = import.meta.env.VITE_IMAGE_URL;

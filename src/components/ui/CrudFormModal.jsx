@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { X, Loader2 } from "lucide-react";
-import { Button } from "../components/ui/button";
+import { Button } from "./button";
 
 const valorVacio = { text: "", textarea: "", number: "", date: "", time: "" };
 

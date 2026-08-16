@@ -1,6 +1,6 @@
 import { Navigate, useLocation } from "react-router-dom";
 import { Loader2 } from "lucide-react";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth } from "@/components/context/AuthContext";
 
 /**
  * Envuelve rutas que requieren sesión iniciada, y opcionalmente

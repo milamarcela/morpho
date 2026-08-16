@@ -4,7 +4,6 @@ import { getServiciosActivos } from "../services/eventsService";
 import { PageHeader } from "@/components/PageHeader";
 import { SearchBar } from "@/components/SearchBar";
 import { Sparkles, SearchX, Loader2 } from "lucide-react";
-import { slugify } from "@/utilities/slugify";
 
 const API_URL = import.meta.env.VITE_API_URL;
 const PLACEHOLDER_IMG = "https://placehold.co/400x300?text=Sin+imagen";

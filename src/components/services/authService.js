@@ -48,3 +48,4 @@ export async function registrarCliente(datos) {
     }
     return await response.json();
 }
+

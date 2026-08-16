@@ -10,15 +10,15 @@ import {
     Monitor,
     Loader2
 } from "lucide-react";
-import { PageHeader } from "../components/PageHeader";
-import { Button } from "../components/ui/button";
+import { PageHeader } from "../PageHeader";
+import { Button } from "../ui/button";
 import {
     Card,
     CardContent,
     CardHeader,
     CardTitle
-} from "../components/ui/card";
-import { Alert } from "../components/ui/alert";
+} from "../ui/card";
+import { Alert } from "../ui/alert";
 import { getEspecialidadById } from "../services/eventsService";
 
 const IMAGE_URL = import.meta.env.VITE_IMAGE_URL;

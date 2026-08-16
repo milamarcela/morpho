@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { slugify } from "@/utilities/slugify";
+import { slugify } from "@/lib/slugify";
+
 
 export function HomePage() {
     return (
