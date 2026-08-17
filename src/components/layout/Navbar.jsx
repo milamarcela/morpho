@@ -75,8 +75,8 @@ export function Navbar() {
         <header
             className={`sticky top-0 z-50 transition-all duration-300 ${
                 conScroll
-                    ? "bg-background/85 backdrop-blur-lg border-b border-border shadow-sm"
-                    : "bg-background/60 backdrop-blur-md border-b border-transparent"
+                    ? "bg-background/40 backdrop-blur-lg border-b border-border shadow-sm"
+                    : "bg-background/10 backdrop-blur-md border-b border-transparent"
             }`}
         >
             <div className="max-w-7xl mx-auto px-6 h-18 py-3 relative flex items-center justify-between">

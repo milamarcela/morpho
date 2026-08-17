@@ -2,328 +2,86 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-
-  /* Primary: subí el toffee-brown apagado a un ciruela más saturado —
-     sigue leyéndose "editorial", pero ya no es café */
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-
-  /* Secondary: jade suave, más vivo que el oliva pálido anterior */
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-
-  /* Accent: mostaza dorada — cálido, de moda, funciona como resaltado */
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-
-  /* Destructive: ahora sí es rojo, no café */
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: #ffffff;
-
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-
-  /* Chart / estaciones de colorimetría — usa estos 4 como el swatch
-     de estación en badges de empleados, servicios y filtros */
-  --chart-1: oklch(0.87 0 0); /* Primavera cálida — coral */
-  --chart-2: oklch(0.556 0 0); /* Verano frío — orquídea suave */
-  --chart-3: oklch(0.439 0 0); /* Otoño cálido — terracota (mismo eje que tu toffee-brown) */
-  --chart-4: oklch(0.371 0 0); /* Invierno frío — zafiro, el único azul de la paleta */
-  --chart-5: oklch(0.269 0 0); /* General / sin clasificar — neutro cálido */
-
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-
-  --shadow-2xs: 0px 4px 8px -1px rgb(36 25 17 / 0.05);
-  --shadow-xs: 0px 4px 8px -1px rgb(36 25 17 / 0.05);
-  --shadow-sm: 0px 4px 8px -1px rgb(36 25 17 / 0.10), 0px 1px 2px -2px rgb(36 25 17 / 0.10);
-  --shadow: 0px 4px 8px -1px rgb(36 25 17 / 0.10), 0px 1px 2px -2px rgb(36 25 17 / 0.10);
-  --shadow-md: 0px 4px 8px -1px rgb(36 25 17 / 0.10), 0px 2px 4px -2px rgb(36 25 17 / 0.10);
-  --shadow-lg: 0px 4px 8px -1px rgb(36 25 17 / 0.10), 0px 4px 6px -2px rgb(36 25 17 / 0.10);
-  --shadow-xl: 0px 4px 8px -1px rgb(36 25 17 / 0.10), 0px 8px 10px -2px rgb(36 25 17 / 0.10);
-  --shadow-2xl: 0px 4px 8px -1px rgb(36 25 17 / 0.25);
-  --radius: 0.625rem;
+  --background: #fdfbf7;
+  --foreground: #221e26; 
+  --card: #ffffff;
+  --card-foreground: #221e26;
+  
+  --primary: #8d5aae; 
+  --primary-foreground: #ffffff;
+  --secondary: #f2d48d; 
+  --secondary-foreground: #221e26;
+  --muted: #f7edd8; 
+  --muted-foreground: #6b5c6e;
+  --accent: #c8a7d8; 
+  --accent-foreground: #221e26;
+  --border: #e6dfdb;
+  --input: #e6dfdb;
+  --ring: #8d5aae;
+  --radius: 0.75rem;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-
+  --background: #121014;
+  --foreground: #f4f1eb;
+  --card: #1a171f;
+  --card-foreground: #f4f1eb;
+  --popover: #1a171f;
+  --popover-foreground: #f4f1eb;
+  --primary: #c8a7d8; 
+  --primary-foreground: #121014;
+  --secondary: #f2d48d;
+  --secondary-foreground: #121014;
+  --muted: #24202b;
+  --muted-foreground: #c2b7cc;
+  --accent: #8d5aae;
+  --accent-foreground: #ffffff;
   --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: #120d08;
-
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-
-  --chart-1: oklch(0.87 0 0); /* Primavera */
-  --chart-2: oklch(0.556 0 0); /* Verano */
-  --chart-3: oklch(0.439 0 0); /* Otoño */
-  --chart-4: oklch(0.371 0 0); /* Invierno */
-  --chart-5: oklch(0.269 0 0); /* General */
-
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-
-  --shadow-2xs: 0 1px 3px 0px rgb(0 0 0 / 0.3);
-  --shadow-xs: 0 1px 3px 0px rgb(0 0 0 / 0.3);
-  --shadow-sm: 0 1px 3px 0px rgb(0 0 0 / 0.4), 0 1px 2px -1px rgb(0 0 0 / 0.4);
-  --shadow: 0 1px 3px 0px rgb(0 0 0 / 0.4), 0 1px 2px -1px rgb(0 0 0 / 0.4);
-  --shadow-md: 0 1px 3px 0px rgb(0 0 0 / 0.4), 0 2px 4px -1px rgb(0 0 0 / 0.4);
-  --shadow-lg: 0 1px 3px 0px rgb(0 0 0 / 0.4), 0 4px 6px -1px rgb(0 0 0 / 0.4);
-  --shadow-xl: 0 1px 3px 0px rgb(0 0 0 / 0.4), 0 8px 10px -1px rgb(0 0 0 / 0.4);
-  --shadow-2xl: 0 1px 3px 0px rgb(0 0 0 / 0.6);
+  --destructive-foreground: #121014;
+  --border: rgba(200, 167, 216, 0.25);
+  --input: rgba(255, 255, 255, 0.1);
+  --ring: #c8a7d8;
 }
 
 @theme inline {
-  --font-heading: var(--font-sans);
-  --font-sans: 'Geist Variable', sans-serif;
-  --font-inter: var(--font-inter);
-  --font-merriweather: var(--font-merriweather);
-  --font-jetbrains-mono: var(--font-jetbrains-mono);
+  --font-heading: 'Cormorant Garamond', serif;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
+  --color-card-foreground: var(--color-card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-foreground: var(--color-primary-foreground);
   --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-foreground: var(--color-secondary-foreground);
   --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
+  --color-muted-foreground: var(--color-muted-foreground);
   --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-foreground: var(--color-accent-foreground);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-
-  /* Familias de color reutilizables (mismo patrón que ya usabas) */
-  --color-forest-moss-DEFAULT: #677423;
-  --color-forest-moss-100: #151807;
-  --color-forest-moss-200: #2a2f0e;
-  --color-forest-moss-300: #3e4715;
-  --color-forest-moss-400: #535e1c;
-  --color-forest-moss-500: #677423;
-  --color-forest-moss-600: #99ad34;
-  --color-forest-moss-700: #bace5a;
-  --color-forest-moss-800: #d1de91;
-  --color-forest-moss-900: #e8efc8;
-
-  --color-dry-sage-DEFAULT: #bbc191;
-  --color-dry-sage-100: #292b18;
-  --color-dry-sage-200: #515630;
-  --color-dry-sage-300: #7a8149;
-  --color-dry-sage-400: #9fa865;
-  --color-dry-sage-500: #bbc191;
-  --color-dry-sage-600: #c8cda6;
-  --color-dry-sage-700: #d6dabc;
-  --color-dry-sage-800: #e3e6d3;
-  --color-dry-sage-900: #f1f3e9;
-
-  --color-soft-linen-DEFAULT: #f1ece2;
-  --color-soft-linen-100: #3f341e;
-  --color-soft-linen-200: #7f693d;
-  --color-soft-linen-300: #b59a65;
-  --color-soft-linen-400: #d3c4a4;
-  --color-soft-linen-500: #f1ece2;
-  --color-soft-linen-600: #f4f1e9;
-  --color-soft-linen-700: #f7f4ee;
-  --color-soft-linen-800: #faf8f4;
-  --color-soft-linen-900: #fcfbf9;
-
-  --color-toffee-brown-DEFAULT: #8a5d3d;
-  --color-toffee-brown-100: #1c130c;
-  --color-toffee-brown-200: #372518;
-  --color-toffee-brown-300: #533824;
-  --color-toffee-brown-400: #6f4a31;
-  --color-toffee-brown-500: #8a5d3d;
-  --color-toffee-brown-600: #b37a52;
-  --color-toffee-brown-700: #c69c7d;
-  --color-toffee-brown-800: #d9bda9;
-  --color-toffee-brown-900: #ecded4;
-
-  --color-deep-walnut-DEFAULT: #5a3e29;
-  --color-deep-walnut-100: #120d08;
-  --color-deep-walnut-200: #241911;
-  --color-deep-walnut-300: #362619;
-  --color-deep-walnut-400: #493221;
-  --color-deep-walnut-500: #5a3e29;
-  --color-deep-walnut-600: #8f6342;
-  --color-deep-walnut-700: #b88864;
-  --color-deep-walnut-800: #cfb098;
-  --color-deep-walnut-900: #e7d7cb;
-
-  /* Nueva: familia berry (base del primary, ciruela editorial) */
-  --color-berry-DEFAULT: #9c3b63;
-  --color-berry-100: #200a15;
-  --color-berry-200: #40132a;
-  --color-berry-300: #611c3f;
-  --color-berry-400: #812854;
-  --color-berry-500: #9c3b63;
-  --color-berry-600: #b5668c;
-  --color-berry-700: #c98fac;
-  --color-berry-800: #ddb8c8;
-  --color-berry-900: #f1e0e6;
-
-  /* Nueva: familia sapphire (Invierno frío, el único azul de la paleta) */
-  --color-sapphire-DEFAULT: #2e5c8a;
-  --color-sapphire-100: #0a141f;
-  --color-sapphire-200: #14283f;
-  --color-sapphire-300: #1e3c5e;
-  --color-sapphire-400: #26497d;
-  --color-sapphire-500: #2e5c8a;
-  --color-sapphire-600: #5a83a8;
-  --color-sapphire-700: #86a7c2;
-  --color-sapphire-800: #b3cbdb;
-  --color-sapphire-900: #dfe9f2;
-
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-
-  --shadow-2xs: var(--shadow-2xs);
-  --shadow-xs: var(--shadow-xs);
-  --shadow-sm: var(--shadow-sm);
-  --shadow: var(--shadow);
-  --shadow-md: var(--shadow-md);
-  --shadow-lg: var(--shadow-lg);
-  --shadow-xl: var(--shadow-xl);
-  --shadow-2xl: var(--shadow-2xl);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
+  }
   body {
-    @apply bg-background text-foreground;
-    }
-  html {
-    @apply font-sans;
-    }
-  :root {
-    --font-heading: var(--font-inter);
-    --font-body: var(--font-merriweather);
-    --font-mono: var(--font-jetbrains-mono);
+    @apply bg-background text-foreground font-sans; /* Usa Plus Jakarta Sans por defecto en los párrafos */
   }
 
-  h1 {
+  h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
-    font-size: 2.25rem;
-    line-height: 1.2;
-    letter-spacing: -0.025em;
-    font-weight: 700;
-  }
-
-  h2 {
-    font-family: var(--font-heading);
-    font-size: 1.875rem;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
-    font-weight: 600;
-  }
-
-  h3 {
-    font-family: var(--font-heading);
-    font-size: 1.5rem;
-    line-height: 1.3;
-    letter-spacing: -0.015em;
-    font-weight: 600;
-  }
-
-  h4 {
-    font-family: var(--font-heading);
-    font-size: 1.25rem;
-    line-height: 1.4;
     letter-spacing: -0.01em;
-    font-weight: 600;
-  }
-
-  h5 {
-    font-family: var(--font-heading);
-    font-size: 1.125rem;
-    line-height: 1.5;
-    letter-spacing: -0.01em;
-    font-weight: 600;
-  }
-
-  h6 {
-    font-family: var(--font-heading);
-    font-size: 1rem;
-    line-height: 1.5;
-    letter-spacing: 0;
-    font-weight: 600;
-  }
-
-  body {
-    font-family: var(--font-body);
-    line-height: 1.65;
-  }
-
-  code,
-  pre {
-    font-family: var(--font-mono);
   }
 }
