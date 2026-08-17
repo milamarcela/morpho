@@ -55,7 +55,7 @@ export function OrganizerDetailPage() {
                     title="Organizador no encontrado"
                     description="No existe un organizador asociado al identificador solicitado."
                 />
-                <Button asChild variant="outline" className="rounded-full">
+                <Button aschild variant="outline" className="rounded-full">
                     <Link to="/events">Volver al listado de especialidades</Link>
                 </Button>
             </section>

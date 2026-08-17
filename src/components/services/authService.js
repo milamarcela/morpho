@@ -1,73 +1,57 @@
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000/api";
 
-export async function login(email, password) {
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+
+async function manejarRespuesta(response, mensajeError) {
+    let body = null;
+    try {
+        body = await response.json();
+    } catch {
+        // sin body JSON
+    }
+    if (!response.ok || body?.success === false) {
+        throw new Error(body?.message || mensajeError);
+    }
+    return body;
+}
+
+// POST /usuarios/login — body: { correo, password }
+// Respuesta: { success, message, data: { token } }  <- OJO: no trae el usuario
+export async function login(correo, password) {
     let response;
     try {
-        response = await fetch(`${API_URL}/auth/login`, {
+        response = await fetch(`${API_URL}/usuarios/login`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email, password }),
+            body: JSON.stringify({ correo, password }),
         });
     } catch {
         throw new Error("No se pudo conectar con el servidor.");
     }
-
-    if (!response.ok) {
-        let mensaje = "Correo o contraseña incorrectos.";
-        try {
-            const data = await response.json();
-            if (data?.message) mensaje = data.message;
-        } catch {
-            // sin body de error, se usa el mensaje por defecto
-        }
-        throw new Error(mensaje);
-    }
-
-    return await response.json(); // { token, user: { id, nombre, email, rol } }
+    const body = await manejarRespuesta(response, "Credenciales incorrectas.");
+    return body.data; // { token }
 }
 
+// GET /usuarios/perfil — requiere Authorization: Bearer <token>
+// Respuesta: { success, message, data: UsuarioResponse }
+// UsuarioResponse.rol es un OBJETO: { id, nombre, descripcion, activo }
 export async function getUsuarioAutenticado(token) {
-    const response = await fetch(`${API_URL}/auth/me`, {
+    const response = await fetch(`${API_URL}/usuarios/perfil`, {
         headers: { Authorization: `Bearer ${token}` },
     });
-    if (!response.ok) {
-        throw new Error("Sesión expirada o inválida.");
-    }
-    return await response.json();
+    const body = await manejarRespuesta(response, "Sesión expirada o inválida.");
+    return body.data;
 }
 
+// POST /usuarios/registro
+// body: { nombre, primerApellido, segundoApellido?, correo, telefono?, password }
+// El API asigna rolId=Cliente automáticamente; NUNCA envíes rolId/activo aquí,
+// el schema tiene additionalProperties:false y rechaza el registro completo.
 export async function registrarCliente(datos) {
-    let response;
-    try {
-        response = await fetch(`${API_URL}/usuarios/registro`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                nombre: datos.nombre,
-                primerApellido: datos.primerApellido || "",
-                segundoApellido: datos.segundoApellido || "",
-                correo: datos.correo || datos.email,
-                telefono: datos.telefono || "",
-                password: datos.password
-            }),
-        });
-    } catch {
-        throw new Error("No se pudo conectar con el servidor.");
-    }
-
-    if (!response.ok) {
-        let mensaje = "No se pudo completar el registro.";
-        try {
-            const data = await response.json();
-            if (data?.message) mensaje = data.message;
-            if (data?.validationErrors && data.validationErrors.length > 0) {
-                mensaje = data.validationErrors.map(err => err.message).join(", ");
-            }
-        } catch {
-            // Error al parsear JSON de error
-        }
-        throw new Error(mensaje);
-    }
-
-    return await response.json();
+    const response = await fetch(`${API_URL}/usuarios/registro`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(datos),
+    });
+    const body = await manejarRespuesta(response, "No se pudo completar el registro.");
+    return body.data;
 }

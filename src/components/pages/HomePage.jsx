@@ -1,12 +1,14 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { slugify } from "@/lib/slugify";
-
+import { useAuth, ROLES } from "@/components/context/AuthContext";
+import { LayoutDashboard } from "lucide-react";
 
 export function HomePage() {
+    const { isAuthenticated, hasRole } = useAuth();
+
     return (
         <div className="w-full -mt-6">
-
             {/* HERO SECTION - Estilo Editorial de Lujo */}
             <section className="relative w-full h-[80vh] md:h-[85vh] min-h-[550px] overflow-hidden flex flex-col justify-end items-center text-center">
 
@@ -65,6 +67,7 @@ export function HomePage() {
                 </div>
             </div>
 
+
             {/* SECCIÓN: SHOP COLLECTIONS (Especialidades) */}
             {/* SECCIÓN: SHOP COLLECTIONS (Especialidades) */}
 <section id="shop" className="py-20 px-6 max-w-7xl mx-auto text-center">
@@ -98,6 +101,31 @@ export function HomePage() {
         ))}
     </div>
 </section>
+
+            {/* TARJETA DE ACCESO RÁPIDO — solo visible para Administrador */}
+            {isAuthenticated && hasRole(ROLES.ADMIN) && (
+                <section className="max-w-7xl mx-auto px-6 -mt-6 mb-2 relative z-30">
+                    <div className="bg-card border border-border rounded-2xl shadow-lg p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div className="flex items-center gap-4">
+                            <div className="h-11 w-11 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                                <LayoutDashboard className="h-5 w-5" />
+                            </div>
+                            <div>
+                                <h3 className="font-heading text-lg font-semibold text-foreground">
+                                    Panel de Administración
+                                </h3>
+                                <p className="text-sm text-muted-foreground">
+                                    Gestiona servicios, empleados, citas y restricciones.
+                                </p>
+                            </div>
+                        </div>
+                        <Button asChild className="rounded-full px-6">
+                            <Link to="/admin">Ir al panel</Link>
+                        </Button>
+                    </div>
+                </section>
+            )}
+
 
             {/* SECCIÓN: NUEVA FILOSOFÍA */}
             <section className="text-stone-600 body-font">

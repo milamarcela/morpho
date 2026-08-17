@@ -1,20 +1,28 @@
 import { Outlet } from "react-router-dom";
-import { Footer } from "./components/layout/Footer";
+import { Toaster } from "sonner";
 import { Navbar } from "./components/layout/Navbar";
+import { Footer } from "./components/layout/Footer";
 
-export default function App() {
+function App() {
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground selection:bg-primary selection:text-primary-foreground font-body">
-      {/* Navbar fijo o superior */}
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
       <Navbar />
-
-      {/* Contenido dinámico de las rutas */}
-      <main className="flex-1 w-full">
+      <main className="flex-1">
         <Outlet />
       </main>
-
-      {/* Footer al final */}
       <Footer />
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          classNames: {
+            toast: "bg-card! text-foreground! border-border!",
+            title: "font-medium",
+            description: "text-muted-foreground!",
+          },
+        }}
+      />
     </div>
   );
 }
+
+export default App;

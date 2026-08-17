@@ -21,6 +21,7 @@ createRoot(document.getElementById('root')).render(
         <Route element={<App />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/services" element={<ServicesPage />} />
+          <Route path="/src/lib/serviceImages.js" element={<ServicesPage />} />
           <Route path="/events/:id" element={<ServiceDetailPage />} />
           <Route path="/organizer/:id" element={<OrganizerDetailPage />} />
           <Route path="/admin" element={<AdminPage />} />

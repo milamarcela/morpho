@@ -143,7 +143,7 @@ export function Navbar() {
                             type="button"
                             onClick={() => setPerfilAbierto((v) => !v)}
                             className="w-10 h-10 rounded-full cursor-pointer object-cover border-2 border-primary/20 hover:border-primary transition-all"
-                            src={isAuthenticated && user?.avatar ? user.avatar : "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces"}
+                            src={isAuthenticated && user?.avatar ? user.avatar : "https://i.pinimg.com/736x/76/61/97/7661979c038ca941e13f8a943dd5b18b.jpg"}
                             alt="User dropdown"
                         />
 

@@ -4,8 +4,9 @@ import { getServiciosActivos } from "../services/eventsService";
 import { PageHeader } from "@/components/PageHeader";
 import { SearchBar } from "@/components/SearchBar";
 import { Sparkles, SearchX, Loader2 } from "lucide-react";
+import { slugify } from "@/lib/slugify";
+import { obtenerImagenServicio } from "@/lib/serviceImages";
 
-const API_URL = import.meta.env.VITE_API_URL;
 const PLACEHOLDER_IMG = "https://placehold.co/400x300?text=Sin+imagen";
 
 export function ServicesPage() {
@@ -170,15 +171,18 @@ export function ServicesPage() {
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                    {esp.servicios.map((servicio) => (
-                                        <div
-                                            key={servicio.id}
-                                            className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col"
-                                        >
-                                            {servicio.imagen && (
+                                    {esp.servicios.map((servicio) => {
+                                        const imagenSrc =
+                                            obtenerImagenServicio(servicio.imagen) || PLACEHOLDER_IMG;
+
+                                        return (
+                                            <div
+                                                key={servicio.id}
+                                                className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col"
+                                            >
                                                 <div className="h-48 w-full overflow-hidden bg-muted">
                                                     <img
-                                                        src={`${API_URL}/uploads/${servicio.imagen}`}
+                                                        src={imagenSrc}
                                                         alt={servicio.nombre}
                                                         onError={(e) => {
                                                             e.currentTarget.src = PLACEHOLDER_IMG;
@@ -186,28 +190,28 @@ export function ServicesPage() {
                                                         className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                                                     />
                                                 </div>
-                                            )}
-                                            <div className="p-6 flex flex-col flex-grow justify-between space-y-4">
-                                                <div>
-                                                    <h3 className="font-heading font-bold text-xl text-foreground">
-                                                        {servicio.nombre}
-                                                    </h3>
-                                                    <p className="font-body text-sm text-muted-foreground mt-2 line-clamp-3">
-                                                        {servicio.descripcion || "Sin descripción disponible."}
-                                                    </p>
-                                                </div>
+                                                <div className="p-6 flex flex-col flex-grow justify-between space-y-4">
+                                                    <div>
+                                                        <h3 className="font-heading font-bold text-xl text-foreground">
+                                                            {servicio.nombre}
+                                                        </h3>
+                                                        <p className="font-body text-sm text-muted-foreground mt-2 line-clamp-3">
+                                                            {servicio.descripcion || "Sin descripción disponible."}
+                                                        </p>
+                                                    </div>
 
-                                                <div className="flex items-center justify-between pt-2 border-t border-border/60">
-                                                    <span className="font-heading font-bold text-primary text-lg">
-                                                        ₡{Number(servicio.precioBase).toLocaleString("es-CR")}
-                                                    </span>
-                                                    <span className="text-xs text-muted-foreground">
-                                                        {servicio.duracionMinutos} min
-                                                    </span>
+                                                    <div className="flex items-center justify-between pt-2 border-t border-border/60">
+                                                        <span className="font-heading font-bold text-primary text-lg">
+                                                            ₡{Number(servicio.precioBase).toLocaleString("es-CR")}
+                                                        </span>
+                                                        <span className="text-xs text-muted-foreground">
+                                                            {servicio.duracionMinutos} min
+                                                        </span>
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    ))}
+                                        );
+                                    })}
                                 </div>
                             </section>
                         );

@@ -35,12 +35,17 @@ export function AuthProvider({ children }) {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
-    async function login(email, password) {
-        const data = await loginRequest(email, password);
-        localStorage.setItem("token", data.token);
-        setToken(data.token);
-        setUser(data.user);
-        return data.user;
+    async function login(correo, password) {
+        const data = await loginRequest(correo, password);
+        const nuevoToken = data.token;
+        localStorage.setItem("token", nuevoToken);
+        setToken(nuevoToken);
+
+        // El login solo devuelve el token, así que pedimos el perfil aparte
+        const perfil = await getUsuarioAutenticado(nuevoToken);
+        const usuario = perfil.user ?? perfil;
+        setUser(usuario);
+        return usuario;
     }
 
     function logout() {
@@ -51,7 +56,9 @@ export function AuthProvider({ children }) {
 
     function hasRole(...roles) {
         if (!user) return false;
-        return roles.includes(user.rol);
+        // Soporta tanto user.rol como string, como user.rol.nombre (objeto real del API)
+        const rolActual = user.rol?.nombre ?? user.rol;
+        return roles.includes(rolActual);
     }
 
     return (
