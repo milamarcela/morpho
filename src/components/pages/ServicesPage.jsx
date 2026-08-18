@@ -37,7 +37,7 @@ export function ServicesPage() {
         fetchServicios();
     }, []);
 
-    // Agrupamos los servicios por especialidad
+    // servicios por especialidad
     const especialidadesMap = servicios.reduce((acc, servicio) => {
         const esp = servicio.especialidad;
         if (!esp) return acc;
@@ -110,7 +110,7 @@ export function ServicesPage() {
 
     return (
         <div className="w-full space-y-8 pb-16">
-            {/* HERO / HEADER SECTION */}
+            {/* HERO */}
             <section className="relative bg-card text-card-foreground pt-12 pb-12 px-6 lg:px-12 border-b border-border overflow-hidden rounded-b-3xl">
                 <div className="max-w-5xl mx-auto space-y-6">
                     <div className="inline-flex items-center gap-2 rounded-full border bg-background px-4 py-2 text-sm text-muted-foreground shadow-xs">

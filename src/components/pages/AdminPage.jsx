@@ -14,15 +14,15 @@ import {
     Lock,
     Loader2,
 } from "lucide-react";
-// Componentes UI (en src/components/ui/)
+// Componentes UI 
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { Button } from "../ui/button";
 import { CrudFormModal } from "../ui/CrudFormModal";
 
-// Custom Hooks (en src/components/hooks/)
+// Custom Hooks 
 import { useCrud } from "../hooks/useCrud";
 
-// Configuración (en src/components/lib/)
+// Configuración 
 import { ADMIN_SECTIONS} from "@/lib/adminSections.js";
 const ICONOS = {
     especialidades: Briefcase,

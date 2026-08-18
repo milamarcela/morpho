@@ -3,23 +3,26 @@ import { Link } from "react-router-dom";
 import { slugify } from "@/lib/slugify";
 import { useAuth, ROLES } from "@/components/context/AuthContext";
 import { LayoutDashboard } from "lucide-react";
-import heroBg from "@/assets/images/hero3.jfif"; // (O .jfif si mantienes esa extensión)
+import heroBg from "@/assets/images/hero4.jpg";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faPalette, faShirt, faPersonWalkingArrowRight, faUserGear } from "@fortawesome/free-solid-svg-icons";
+import { faLeaf, faHourglassHalf } from "@fortawesome/free-solid-svg-icons";
 
 export function HomePage() {
     const { isAuthenticated, hasRole } = useAuth();
 
     return (
         <div className="w-full overflow-hidden">
-    {/* HERO SECTION - Estilo Editorial de Lujo */}
-    <section className="relative w-full h-[60vh] md:h-[85vh] min-h-[550px] overflow-hidden flex flex-col justify-end items-center text-center">
+            {/* HERO SECTION - Estilo Editorial de Lujo */}
+            <section className="relative w-full h-[60vh] md:h-[85vh] min-h-[550px] overflow-hidden flex flex-col justify-end items-center text-center">
 
-        {/* Imagen de fondo en HD, centrada y cubriendo todo el hero */}
-        <img
-            src={heroBg}
-            alt="Asesoría de imagen y colorimetría profesional"
-            className="absolute inset-0 w-full h-full object-cover"
-            style={{ objectPosition: '50% 15%' }}
-        />
+                {/* Imagen de fondo en HD, centrada y cubriendo todo el hero */}
+                <img
+                    src={heroBg}
+                    alt="Asesoría de imagen y colorimetría profesional"
+                    className="absolute inset-0 w-full h-full object-cover"
+                    style={{ objectPosition: '50% 15%' }}
+                />
 
                 {/* Capa de gradiente oscuro inferior para asegurar legibilidad del texto blanco */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none z-10"></div>
@@ -33,9 +36,9 @@ export function HomePage() {
                     </span>
 
                     {/* Título principal elegante */}
-                <h1 className="text-4xl md:text-6xl lg:text-7xl tracking-tight text-white font-normal" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                Discover & <span className="italic font-light text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.8)]">Shine</span>
-                </h1>
+                    <h1 className="text-4xl md:text-6xl lg:text-7xl tracking-tight text-white font-normal" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                        Discover & <span className="italic font-light text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.8)]">Shine</span>
+                    </h1>
 
                     {/* Descripción breve centrada */}
                     <p className="font-body text-gray-200 text-sm md:text-base max-w-xl mx-auto leading-relaxed font-light">
@@ -69,51 +72,51 @@ export function HomePage() {
                 </div>
             </div>
 
-           {/* SECCIÓN: SHOP COLLECTIONS (Especialidades) */}
-<section id="shop" className="py-16 px-6 max-w-6xl mx-auto text-center">
-    <h2 className="text-3xl md:text-4xl font-heading mb-10 text-foreground font-bold">
-        Especialidades
-    </h2>
+            {/* SECCIÓN: SHOP COLLECTIONS (Especialidades) */}
+            <section id="shop" className="py-16 px-6 max-w-6xl mx-auto text-center">
+                <h2 className="text-3xl md:text-4xl font-heading mb-10 text-foreground font-bold">
+                    Especialidades
+                </h2>
 
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-        {[
-            { 
-                name: 'Colorimetría', 
-                icono: <i className="fa-thin fa-palette text-2xl"></i>
-            },
-            { 
-                name: 'Asesoría de Imagen', 
-                icono: <i className="fa-thin fa-shirt text-2xl"></i>
-            },
-            { 
-                name: 'Presencia', 
-                icono: <i className="fa-thin fa-person-walking-arrow-right text-2xl"></i>
-            },
-            { 
-                name: 'Morfología', 
-                icono: <i className="fa-thin fa-user-gear text-2xl"></i>
-            }
-        ].map((collection, idx) => (
-            <Link
-                key={idx}
-                to={`/services-page#especialidad-${slugify(collection.name)}`}
-                className="group block flex flex-col items-center p-3 rounded-2xl transition-all duration-300 hover:bg-muted/30"
-            >
-                {/* Círculo contenedor compacto */}
-                <div className="w-20 h-20 sm:w-22 sm:h-22 rounded-full bg-muted/50 border border-border/80 flex items-center justify-center text-foreground mb-3 shadow-sm group-hover:border-primary group-hover:bg-primary/10 transition-all duration-300">
-                    <div className="transition-transform duration-300 group-hover:scale-110">
-                        {collection.icono}
-                    </div>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    {[
+                        {
+                            name: 'Colorimetría',
+                            icono: <FontAwesomeIcon icon={faPalette} className="text-2xl" />
+                        },
+                        {
+                            name: 'Asesoría de Imagen',
+                            icono: <FontAwesomeIcon icon={faShirt} className="text-2xl" />
+                        },
+                        {
+                            name: 'Presencia',
+                            icono: <FontAwesomeIcon icon={faPersonWalkingArrowRight} className="text-2xl" />
+                        },
+                        {
+                            name: 'Morfología',
+                            icono: <FontAwesomeIcon icon={faUserGear} className="text-2xl" />
+                        }
+                    ].map((collection, idx) => (
+                        <Link
+                            key={idx}
+                            to={`/services-page#especialidad-${slugify(collection.name)}`}
+                            className="group block flex flex-col items-center p-3 rounded-2xl transition-all duration-300 hover:bg-muted/30"
+                        >
+                            {/* Círculo contenedor compacto */}
+                            <div className="w-20 h-20 sm:w-22 sm:h-22 rounded-full bg-muted/50 border border-border/80 flex items-center justify-center text-foreground mb-3 shadow-sm group-hover:border-primary group-hover:bg-primary/10 transition-all duration-300">
+                                <div className="transition-transform duration-300 group-hover:scale-110">
+                                    {collection.icono}
+                                </div>
+                            </div>
+
+                            {/* Texto */}
+                            <span className="font-heading text-xs sm:text-sm font-semibold tracking-wider uppercase text-foreground group-hover:text-primary transition-colors text-center">
+                                {collection.name}
+                            </span>
+                        </Link>
+                    ))}
                 </div>
-
-                {/* Texto */}
-                <span className="font-heading text-xs sm:text-sm font-semibold tracking-wider uppercase text-foreground group-hover:text-primary transition-colors text-center">
-                    {collection.name}
-                </span>
-            </Link>
-        ))}
-    </div>
-</section>
+            </section>
 
             {/* TARJETA DE ACCESO RÁPIDO — solo visible para Administrador */}
             {isAuthenticated && hasRole(ROLES.ADMIN) && (
@@ -143,12 +146,12 @@ export function HomePage() {
             {/* SECCIÓN: NUEVA FILOSOFÍA */}
             <section className="text-stone-600 body-font">
                 <div className="container px-5 py-24 mx-auto flex flex-wrap items-center">
-            
+
                     <div className="lg:w-1/2 w-full mb-10 lg:mb-0 rounded-2xl overflow-hidden lg:order-2 shadow-md">
                         <img
-                            alt="Mujer en traje rojo posando"
+                            alt="Mujer con maquillaje morado"
                             className="object-cover object-center h-[500px] lg:h-[500px] w-full"
-                            src="https://images.pexels.com/photos/8479489/pexels-photo-8479489.jpeg"
+                            src="src/assets/images/pngwing.com.png"
                         />
                     </div>
 
@@ -159,56 +162,59 @@ export function HomePage() {
                                 Descubre tu estilo personal
                             </h2>
                         </div>
-                        
-                        <div className="flex flex-col mb-10 lg:items-start items-center">
-                            <div className="w-12 h-12 inline-flex items-center justify-center rounded-full color-lila-bg mb-5">
-                                <svg fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" className="w-6 h-6" viewBox="0 0 24 24">
-                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
-                                </svg>
-                            </div>
-                            <div className="flex-grow">
-                                <h3 className="text-foreground text-lg title-font font-medium mb-3">Fórmulas efectivas</h3>
-                                <p className="leading-relaxed text-base font-light text-muted-foreground">
-                                    Simplicidad consciente: cada fórmula está pensada para el día a día, sin ingredientes de más ni promesas vacías.
-                                </p>
-                            </div>
-                        </div>
 
-                        <div className="flex flex-col mb-10 lg:items-start items-center">
-                            <div className="w-12 h-12 inline-flex items-center justify-center rounded-full color-spinach-bg mb-5">
-                                <svg fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" className="w-6 h-6 text-white" viewBox="0 0 24 24">
-                                    <path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"></path>
-                                </svg>
+                        {[
+                            {
+                                icon: <FontAwesomeIcon icon={faShirt} className="text-2xl" />,
+                                bg: "color-lila-bg",
+                                iconColor: "text-foreground",
+                                title: "Amor a la moda",
+                                text: "Descubre tu propia voz a través de las tendencias: viste con intención, elegancia y una conexión real con lo que te apasiona.",
+                            },
+                            {
+                                icon: <FontAwesomeIcon icon={faLeaf} className="text-2xl" />,
+                                bg: "color-spinach-bg",
+                                iconColor: "text-white",
+                                title: "Búsqueda de estilo",
+                                text: "Un recorrido guiado para encontrar piezas y siluetas que armonicen con tu identidad, tu ritmo y tu esencia única.",
+                            },
+                            {
+                                icon: <FontAwesomeIcon icon={faHourglassHalf} className="text-2xl" />,
+                                bg: "color-yellow-bg",
+                                iconColor: "text-foreground",
+                                title: "Autoestima y confianza",
+                                text: "Potencia tu seguridad interior y exterior: el verdadero estilo nace de sentirte cómoda y empoderada en tu propia piel.",
+                                link: true,
+                            },
+                        ].map((item, idx) => (
+                            <div
+                                key={idx}
+                                className="flex flex-col mb-10 lg:items-start items-center group"
+                            >
+                                <div
+                                    className={`w-12 h-12 inline-flex items-center justify-center rounded-full ${item.bg} mb-5 shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3`}
+                                >
+                                    {item.icon}
+                                </div>
+                                <div className="flex-grow">
+                                    <h3 className="text-foreground text-lg title-font font-medium mb-3">
+                                        {item.title}
+                                    </h3>
+                                    <p className="leading-relaxed text-base font-light text-muted-foreground">
+                                        {item.text}
+                                    </p>
+                                    {item.link && (
+                                        <Link
+                                            to="/about"
+                                            className="mt-3 color-lila-text inline-flex items-center hover:opacity-80 transition-opacity font-medium"
+                                        >
+                                            Conoce más sobre Morpho
+                                            <i className="fa-solid fa-arrow-right ml-2 text-sm transition-transform duration-300 group-hover:translate-x-1"></i>
+                                        </Link>
+                                    )}
+                                </div>
                             </div>
-                            <div className="flex-grow">
-                                <h3 className="text-foreground text-lg title-font font-medium mb-3">Ingredientes conscientes</h3>
-                                <p className="leading-relaxed text-base font-light text-muted-foreground">
-                                    Seleccionamos cada componente con cuidado, priorizando texturas suaves y resultados reales en piel y cabello.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div className="flex flex-col mb-10 lg:items-start items-center">
-                            <div className="w-12 h-12 inline-flex items-center justify-center rounded-full color-yellow-bg mb-5">
-                                <svg fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" className="w-6 h-6" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="9"></circle>
-                                    <path d="M12 7v5l3 3"></path>
-                                </svg>
-                            </div>
-                            <div className="flex-grow">
-                                <h3 className="text-foreground text-lg title-font font-medium mb-3">Enfoque minimalista</h3>
-                                <p className="leading-relaxed text-base font-light text-muted-foreground">
-                                    Creemos que el cuidado de la piel debe acompañarte, no abrumarte: ciencia moderna con calma.
-                                </p>
-                                <Link to="/about" className="mt-3 color-lila-text inline-flex items-center hover:opacity-80 transition-opacity font-medium">
-                                    Conoce más sobre Morpho
-                                    <svg fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" className="w-4 h-4 ml-2" viewBox="0 0 24 24">
-                                        <path d="M5 12h14M12 5l7 7-7 7"></path>
-                                    </svg>
-                                </Link>
-                            </div>
-                        </div>
-
+                        ))}
                     </div>
                 </div>
             </section>

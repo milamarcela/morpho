@@ -2,12 +2,6 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { CheckCircle2, X } from "lucide-react";
 
-/**
- * Vive en el layout (App.jsx), así que se muestra sin importar a qué
- * página aterrices después del login. Lee el state de navegación que
- * manda LoginForm, lo muestra unos segundos y lo limpia del history
- * para que no reaparezca si el usuario navega con atrás/adelante.
- */
 export function LoginToast() {
     const location = useLocation();
     const navigate = useNavigate();

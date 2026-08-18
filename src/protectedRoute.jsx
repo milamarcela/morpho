@@ -5,11 +5,7 @@ import { useAuth } from "@/components/context/AuthContext";
 /**
  * Envuelve rutas que requieren sesión iniciada, y opcionalmente
  * restringe por rol.
- *
- * <ProtectedRoute roles={["Administrador"]}>
- *   <AdminPage />
- * </ProtectedRoute>
- */
+**/
 export function ProtectedRoute({ children, roles }) {
     const { user, loading, hasRole } = useAuth();
     const location = useLocation();
