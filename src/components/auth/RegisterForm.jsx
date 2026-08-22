@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { registrarCliente } from "@/components/services/authService";
+import { AuthSidePanel } from "./AuthSidePanel";
 
 const VALORES_INICIALES = {
     nombre: "",
@@ -348,6 +349,9 @@ export function RegisterForm({ className, ...props }) {
                             </FieldDescription>
                         </FieldGroup>
                     </form>
+
+                    {/* Panel lateral con imagen de marca */}
+                    <AuthSidePanel />
                 </CardContent>
             </Card>
         </div>

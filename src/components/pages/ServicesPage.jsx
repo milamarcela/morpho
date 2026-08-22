@@ -76,7 +76,20 @@ export function ServicesPage() {
     useEffect(() => {
         if (!loading && especialidadSlug && especialidades.length > 0) {
             const elementId = `especialidad-${especialidadSlug}`;
-            const targetElement = document.getElementById(elementId);
+            // Coincidencia exacta; si falla, busca por coincidencia parcial del slug
+            let targetElement = document.getElementById(elementId);
+            if (!targetElement) {
+                const espCoincidente = especialidades.find((esp) => {
+                    const slug = slugify(esp.nombre);
+                    return (
+                        slug.includes(especialidadSlug) ||
+                        especialidadSlug.includes(slug)
+                    );
+                });
+                targetElement = espCoincidente
+                    ? document.getElementById(`especialidad-${slugify(espCoincidente.nombre)}`)
+                    : null;
+            }
 
             if (targetElement) {
                 setTimeout(() => {
@@ -189,7 +202,7 @@ export function ServicesPage() {
                                     )}
                                 </Reveal>
 
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
                                     {esp.servicios.map((servicio, idx) => {
                                         const imagenSrc =
                                             obtenerImagenServicio(servicio.imagen) || PLACEHOLDER_IMG;
@@ -201,31 +214,33 @@ export function ServicesPage() {
                                                     className="group flex flex-col h-full bg-card border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-primary/40 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                                 >
                                                     {/* Imagen */}
-                                                    <div className="relative h-48 w-full overflow-hidden bg-muted">
+                                                    <div className="relative h-64 sm:h-72 lg:h-80 w-full overflow-hidden bg-muted">
                                                         <img
                                                             src={imagenSrc}
                                                             alt={servicio.nombre}
                                                             onError={(e) => {
                                                                 e.currentTarget.src = PLACEHOLDER_IMG;
                                                             }}
+                                                            loading="lazy"
+                                                            decoding="async"
                                                             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                                                         />
                                                         {/* Velo inferior para el badge */}
                                                         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
                                                         {esp.nombre && (
-                                                            <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-foreground shadow-md">
+                                                            <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-card/90 backdrop-blur px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-card-foreground shadow-md">
                                                                 {esp.nombre}
                                                             </span>
                                                         )}
                                                     </div>
 
-                                                    <div className="p-6 flex flex-col flex-grow justify-between space-y-4">
+                                                    <div className="p-6 lg:p-7 flex flex-col flex-grow justify-between space-y-4">
                                                         <div>
-                                                            <h3 className="font-heading font-bold text-xl text-foreground group-hover:text-primary transition-colors duration-300">
+                                                            <h3 className="font-heading font-bold text-xl lg:text-2xl text-foreground group-hover:text-primary transition-colors duration-300">
                                                                 {servicio.nombre}
                                                             </h3>
-                                                            <p className="font-body text-sm text-muted-foreground mt-2 line-clamp-3">
+                                                            <p className="font-body text-sm lg:text-base text-muted-foreground mt-2 line-clamp-3">
                                                                 {servicio.descripcion || "Sin descripción disponible."}
                                                             </p>
                                                         </div>

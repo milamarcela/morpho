@@ -1,36 +1,53 @@
-import { StrictMode } from 'react'
+import { StrictMode, lazy, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { Loader2 } from 'lucide-react'
 import './index.css'
 import App from './App.jsx'
 import { HomePage } from './components/pages/HomePage'
 import { ServicesPage } from './components/pages/ServicesPage'
 import { ServicioDetailPage } from './components/pages/ServicioDetailPage'
-import { ServiceDetailPage } from './components/pages/ServiceDetailPage'
-import { OrganizerDetailPage } from './components/pages/OrganizerServicePage'
 import { AuthProvider } from './components/context/AuthContext.jsx'
 import { LoginPage } from './components/pages/LoginPage'
 import { RegisterPage } from './components/pages/RegisterPage'
 import { PerfilPage } from './components/pages/PerfilPage'
 import { MisCitasPage } from './components/pages/MisCitasPage'
 import { NotFoundPage } from './components/pages/NotFoundPage'
-import { AdminLayout } from './components/layout/AdminLayout'
-import { ServiciosAdminPage } from './components/pages/admin/ServiciosAdminPage'
-import { AdicionalesAdminPage } from './components/pages/admin/AdicionalesAdminPage'
-import { EmpleadosAdminPage } from './components/pages/admin/EmpleadosAdminPage'
-import { CitasAdminPage } from './components/pages/admin/CitasAdminPage'
-import { CitaFormPage } from './components/pages/admin/CitaFormPage'
-import { AgendaDiariaPage } from './components/pages/admin/AgendaDiariaPage'
-import { HorariosAdminPage } from './components/pages/admin/HorariosAdminPage'
-import { RestriccionesAdminPage } from './components/pages/admin/RestriccionesAdminPage'
 import { ProtectedRoute, GuestRoute } from './protectedRoute.jsx'
 import { ROLES } from './components/context/AuthContext.jsx'
+
+// Carga diferida: el panel admin solo se descarga cuando un admin entra
+const lazyNamed = (cargar, nombre) =>
+  lazy(() => cargar().then((m) => ({ default: m[nombre] })))
+
+const AdminLayout = lazyNamed(() => import('./components/layout/AdminLayout'), 'AdminLayout')
+const ServiciosAdminPage = lazyNamed(() => import('./components/pages/admin/ServiciosAdminPage'), 'ServiciosAdminPage')
+const AdicionalesAdminPage = lazyNamed(() => import('./components/pages/admin/AdicionalesAdminPage'), 'AdicionalesAdminPage')
+const EmpleadosAdminPage = lazyNamed(() => import('./components/pages/admin/EmpleadosAdminPage'), 'EmpleadosAdminPage')
+const CitasAdminPage = lazyNamed(() => import('./components/pages/admin/CitasAdminPage'), 'CitasAdminPage')
+const CitaFormPage = lazyNamed(() => import('./components/pages/admin/CitaFormPage'), 'CitaFormPage')
+const AgendaDiariaPage = lazyNamed(() => import('./components/pages/admin/AgendaDiariaPage'), 'AgendaDiariaPage')
+const HorariosAdminPage = lazyNamed(() => import('./components/pages/admin/HorariosAdminPage'), 'HorariosAdminPage')
+const RestriccionesAdminPage = lazyNamed(() => import('./components/pages/admin/RestriccionesAdminPage'), 'RestriccionesAdminPage')
+
+// Páginas de detalle legacy también fuera del bundle principal
+const ServiceDetailPage = lazyNamed(() => import('./components/pages/ServiceDetailPage'), 'ServiceDetailPage')
+const OrganizerDetailPage = lazyNamed(() => import('./components/pages/OrganizerServicePage'), 'OrganizerDetailPage')
+
+function PageFallback() {
+  return (
+    <div className="flex min-h-[60vh] items-center justify-center">
+      <Loader2 className="h-8 w-8 animate-spin text-primary" />
+    </div>
+  )
+}
 
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter> 
     <AuthProvider>
+      <Suspense fallback={<PageFallback />}>
       <Routes>
         <Route element={<App />}>
           <Route path="/" element={<HomePage />} />
@@ -93,6 +110,7 @@ createRoot(document.getElementById('root')).render(
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
+      </Suspense>
     </AuthProvider>
     </BrowserRouter>
   </StrictMode>,

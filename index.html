@@ -7,6 +7,23 @@
     <meta name="description" content="Morpho — Asesoría de imagen y colorimetría personal. Descubre tu paleta, tus formas y tu estilo único." />
     <meta name="theme-color" content="#6d4494" />
     <title>Morpho · Asesoría de Imagen</title>
+    <!-- Aplica el tema guardado ANTES del primer render para evitar el destello blanco -->
+    <script>
+      (function () {
+        try {
+          var tema = localStorage.getItem("theme");
+          var oscuro = tema === "dark" || (!tema && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (oscuro) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+    <!-- Fuentes: preconnect + link en paralelo (más rápido que @import dentro del CSS) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    />
   </head>
   <body>
     <div id="root"></div>

@@ -1,12 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  /* El navegador pinta controles nativos (selects, scrollbars) acordes al tema */
+  color-scheme: light;
+
   /* Marca Morpho: ciruela profunda, champán y marfil cálido */
   --background: #fbf8f3;
   --foreground: #272033;
@@ -31,9 +32,17 @@
   --input: #e5dccd;
   --ring: #6d4494;
   --radius: 0.75rem;
+
+  /* Tokens usados por los swatches de estación del footer */
+  --chart-1: #b58ad4;
+  --chart-2: #e9cd93;
+  --chart-3: #c96f4a;
+  --chart-4: #7f92b8;
 }
 
 .dark {
+  color-scheme: dark;
+
   --background: #15111c;
   --foreground: #f2eee8;
   --card: #1e1828;
@@ -56,6 +65,11 @@
   --border: rgba(203, 170, 240, 0.22);
   --input: rgba(255, 255, 255, 0.1);
   --ring: #cbaaf0;
+
+  --chart-1: #cbaaf0;
+  --chart-2: #d9b878;
+  --chart-3: #e08a63;
+  --chart-4: #9db3d9;
 }
 
 @theme inline {

@@ -13,7 +13,8 @@ import {
 } from "@/components/ui/field"; //conjunto de componentes
 import { Input } from "@/components/ui/input";
 
-import { useAuth } from "../context/AuthContext"; 
+import { useAuth } from "../context/AuthContext";
+import { AuthSidePanel } from "./AuthSidePanel";
 
 export function LoginForm({ className, ...props }) {
     const { login } = useAuth(); //extrae login de useAuth
@@ -126,27 +127,8 @@ export function LoginForm({ className, ...props }) {
                         </FieldGroup>
                     </form>
 
-                    {/* Panel decorativo — sin imagen externa que pueda romperse */}
-                    <div className="relative hidden md:flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-primary via-primary to-berry-700 p-10 text-primary-foreground">
-                        <div className="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-accent/30 blur-2xl" />
-                        <div className="absolute -bottom-16 -left-10 h-48 w-48 rounded-full bg-sapphire-500/20 blur-3xl" />
-
-                        <div className="relative flex items-center gap-3 mb-8">
-                            <span className="h-3 w-3 rounded-full bg-chart-1" />
-                            <span className="h-3 w-3 rounded-full bg-chart-2" />
-                            <span className="h-3 w-3 rounded-full bg-chart-3" />
-                            <span className="h-3 w-3 rounded-full bg-chart-4" />
-                        </div>
-
-                        <p className="relative font-heading text-xl font-semibold text-center leading-snug">
-                            Encuentra tu paleta,
-                            <br />
-                            encuentra tu estilo.
-                        </p>
-                        <p className="relative text-sm text-primary-foreground/80 text-center mt-3 max-w-xs">
-                            Asesoría de imagen y colorimetría personalizada.
-                        </p>
-                    </div>
+                    {/* Panel lateral con imagen de marca */}
+                    <AuthSidePanel />
                 </CardContent>
             </Card>
             <FieldDescription className="px-6 text-center">

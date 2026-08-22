@@ -12,23 +12,32 @@ import {
     Sparkles,
     Star,
 } from "lucide-react";
-import heroBg from "@/assets/images/hero4.jpg";
-import filosofiaImg from "@/assets/images/pngwing.com.png";
+import pequeniaImg from "@/assets/images/11.jpg";
+import heroBg from "@/assets/images/hero.jfif";
+import filosofiaImg from "@/assets/images/1.jfif";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-    faPalette,
     faShirt,
-    faPersonWalkingArrowRight,
-    faUserGear,
     faLeaf,
     faHourglassHalf,
 } from "@fortawesome/free-solid-svg-icons";
+import colorimetriaImg from "@/assets/images/colorimetria-personal.jpg";
+import estiloPersonalImg from "@/assets/images/estilo-personal.jpg";
+import presenciaImg from "@/assets/images/postura.jpg";
+import morfologiaImg from "@/assets/images/tipo-cuerpo.jpg";
 import { Reveal } from "@/components/motion/Reveal";
 import { CountUp } from "@/components/motion/CountUp";
 import { getServiciosActivos } from "../services/eventsService";
 import { obtenerImagenServicio } from "@/lib/serviceImages";
 
 const PLACEHOLDER_IMG = "https://placehold.co/400x300?text=Morpho";
+
+const ESPECIALIDADES = [
+    { name: "Colorimetría", imagen: colorimetriaImg },
+    { name: "Asesoría de Imagen", imagen: estiloPersonalImg },
+    { name: "Presencia", imagen: presenciaImg },
+    { name: "Morfología", imagen: morfologiaImg },
+];
 
 const MARQUEE_ITEMS = [
     "Asesoría de imagen",
@@ -48,17 +57,17 @@ const STATS = [
 
 const TESTIMONIOS = [
     {
-        nombre: "Mariela V.",
+        nombre: "Nathalie Paniagua",
         rol: "Colorimetría personal",
         texto: "Descubrí una paleta que ni sabía que existía. Hoy me visto en diez minutos y siempre recibo cumplidos. Fue el mejor regalo que me he dado.",
     },
     {
-        nombre: "Daniela C.",
+        nombre: "Marielos Murillo",
         rol: "Asesoría de imagen",
         texto: "La asesora entendió mi estilo desde la primera sesión. Aprendí a vestir según mi cuerpo y mi personalidad, no según las tendencias del momento.",
     },
     {
-        nombre: "Karla R.",
+        nombre: "Karlinna Chaves",
         rol: "Morfología",
         texto: "El análisis de morfología cambió por completo mi forma de elegir ropa. Por fin entiendo qué cortes me favorecen y por qué.",
     },
@@ -86,14 +95,16 @@ export function HomePage() {
 
     return (
         <div className="w-full overflow-hidden">
-            {/* ============================ HERO ============================ */}
+            {/* HERO */}
             <section className="relative w-full h-[92vh] min-h-[560px] overflow-hidden flex flex-col justify-end items-center text-center">
-                {/* Fondo con efecto ken-burns */}
+                {/* Fondo con efecto */}
                 <img
                     src={heroBg}
                     alt="Asesoría de imagen y colorimetría profesional"
                     className="absolute inset-0 w-full h-full object-cover animate-kenburns"
                     style={{ objectPosition: "50% 15%" }}
+                    fetchPriority="high"
+                    decoding="async"
                 />
 
                 {/* Capa de legibilidad */}
@@ -170,22 +181,22 @@ export function HomePage() {
                 </div>
             </section>
 
-            {/* ==================== CINTA MARQUEE INFINITA ==================== */}
-            <div className="color-yellow-bg py-3.5 overflow-hidden border-y border-border">
+            {/* CINTA MARQUEE INFINITA */}
+            <div className="bg-black dark:bg-rose-950/20 py-3.5 overflow-hidden border-y border-black dark:border-rose-900/30 backdrop-blur-sm">
                 <div className="flex w-max animate-marquee items-center gap-10">
                     {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((texto, i) => (
                         <span
                             key={i}
-                            className="flex items-center gap-10 whitespace-nowrap text-[11px] font-semibold tracking-[0.3em] uppercase text-foreground/90"
+                            className="flex items-center gap-10 whitespace-nowrap text-[11px] font-semibold tracking-[0.3em] uppercase text-white"
                         >
                             {texto}
-                            <Sparkles className="h-3 w-3 text-primary/70 shrink-0" />
+                            <Sparkles className="h-3 w-3 text-white shrink-0" />
                         </span>
                     ))}
                 </div>
             </div>
 
-            {/* ==================== ESPECIALIDADES ==================== */}
+            {/* ESPECIALIDADES */}
             <section id="shop" className="py-20 px-6 max-w-6xl mx-auto text-center">
                 <Reveal>
                     <span className="text-xs uppercase tracking-[0.3em] text-primary font-semibold">
@@ -196,33 +207,40 @@ export function HomePage() {
                     </h2>
                 </Reveal>
 
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                    {[
-                        { name: "Colorimetría", icono: <FontAwesomeIcon icon={faPalette} className="text-2xl" /> },
-                        { name: "Asesoría de Imagen", icono: <FontAwesomeIcon icon={faShirt} className="text-2xl" /> },
-                        { name: "Presencia", icono: <FontAwesomeIcon icon={faPersonWalkingArrowRight} className="text-2xl" /> },
-                        { name: "Morfología", icono: <FontAwesomeIcon icon={faUserGear} className="text-2xl" /> },
-                    ].map((collection, idx) => (
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                    {ESPECIALIDADES.map((collection, idx) => (
                         <Reveal key={collection.name} delay={idx * 120} variant="zoom">
                             <Link
                                 to={`/services-page#especialidad-${slugify(collection.name)}`}
-                                className="group block flex flex-col items-center p-4 rounded-3xl transition-all duration-300 hover:bg-muted/40 hover:-translate-y-1.5"
+                                className="group relative block aspect-[3/4] overflow-hidden rounded-3xl border border-border shadow-sm hover:shadow-xl hover:shadow-primary/20 hover:-translate-y-1.5 hover:border-primary/40 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                             >
-                                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-muted/50 border border-border/80 flex items-center justify-center text-foreground mb-4 shadow-sm transition-all duration-500 group-hover:border-primary group-hover:bg-primary/10 group-hover:shadow-lg group-hover:shadow-primary/20">
-                                    <div className="transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6">
-                                        {collection.icono}
-                                    </div>
+                                <img
+                                    src={collection.imagen}
+                                    alt={collection.name}
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                                />
+                                {/* Velo para legibilidad */}
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent transition-all duration-300 group-hover:from-black/90" />
+
+                                {/* Nombre sobre la imagen */}
+                                <div className="absolute inset-x-0 bottom-0 p-4 text-left space-y-1">
+                                    <span className="block font-heading text-sm sm:text-base font-semibold tracking-wide uppercase text-white drop-shadow-md leading-tight">
+                                        {collection.name}
+                                    </span>
+                                    <span className="flex items-center gap-1.5 text-[11px] font-medium text-white/85 opacity-0 translate-y-1.5 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+                                        Ver servicios
+                                        <ArrowUpRight className="h-3.5 w-3.5" />
+                                    </span>
                                 </div>
-                                <span className="font-heading text-xs sm:text-sm font-semibold tracking-wider uppercase text-foreground group-hover:text-primary transition-colors text-center">
-                                    {collection.name}
-                                </span>
                             </Link>
                         </Reveal>
                     ))}
                 </div>
             </section>
 
-            {/* ==================== SERVICIOS DESTACADOS ==================== */}
+            {/*  SERVICIOS DESTACADOS */}
             {destacados.length > 0 && (
                 <section className="relative py-16 px-6 bg-card border-y border-border overflow-hidden rounded-3xl mx-auto max-w-[88rem] mb-4">
                     <div className="pointer-events-none absolute -top-24 right-[-6rem] h-72 w-72 rounded-full bg-primary/10 blur-3xl animate-pulse-glow" />
@@ -258,13 +276,16 @@ export function HomePage() {
                                             to={`/services/${servicio.id}`}
                                             className="group block h-full rounded-2xl overflow-hidden border border-border bg-background shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-primary/40 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring shine-hover"
                                         >
-                                            <div className="h-44 overflow-hidden bg-muted">
+                                            <div className="h-60 sm:h-64 overflow-hidden bg-muted">
+
                                                 <img
                                                     src={imagenSrc}
                                                     alt={servicio.nombre}
                                                     onError={(e) => {
                                                         e.currentTarget.src = PLACEHOLDER_IMG;
                                                     }}
+                                                    loading="lazy"
+                                                    decoding="async"
                                                     className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                                                 />
                                             </div>
@@ -321,10 +342,10 @@ export function HomePage() {
                 </section>
             )}
 
-            {/* ==================== NUEVA FILOSOFÍA ==================== */}
-            <section id="filosofia" className="text-stone-600 body-font scroll-mt-20">
+            {/* NUEVA FILOSOFÍA */}
+            <section id="filosofia" className="scroll-mt-20">
                 <div className="container px-5 py-24 mx-auto flex flex-wrap items-center max-w-6xl">
-                    {/* Imagen con marco desplazado decorativo */}
+                    {/* Imagen con marco decorativo */}
                     <Reveal variant="right" className="lg:w-1/2 w-full mb-10 lg:mb-0 lg:order-2">
                         <div className="group relative">
                             <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] bg-gradient-to-br from-primary/30 to-secondary/30 -z-10 transition-transform duration-500 group-hover:translate-x-6 group-hover:translate-y-6" />
@@ -332,8 +353,10 @@ export function HomePage() {
                                 alt="Mujer con maquillaje morado"
                                 className="object-cover object-center h-[480px] w-full rounded-[2rem] shadow-xl transition-transform duration-700 group-hover:scale-[1.02]"
                                 src={filosofiaImg}
+                                loading="lazy"
+                                decoding="async"
                             />
-                            {/* Chip flotante sobre la imagen */}
+                            {/* Textito flotante sobre la imagen */}
                             <div className="absolute bottom-6 left-6 rounded-2xl bg-card/90 backdrop-blur border border-border px-5 py-3 shadow-lg animate-float-soft">
                                 <span className="block text-[10px] uppercase tracking-[0.25em] text-muted-foreground font-semibold">
                                     Filosofía Morpho
@@ -345,11 +368,11 @@ export function HomePage() {
                         </div>
                     </Reveal>
 
-                    {/* Contenido izquierdo */}
+                    {/* Lo que va en la izquierda de la fotitoooo */}
                     <div className="flex flex-col flex-wrap lg:py-6 lg:w-1/2 lg:pl-14 lg:text-left text-center lg:order-1">
                         <Reveal variant="left">
                             <span className="text-xs uppercase tracking-[0.3em] text-primary font-semibold">
-                                Por qué Morpho
+                                ¿Por qué Morpho?
                             </span>
                             <h2 className="text-3xl lg:text-4xl font-heading font-bold text-foreground mb-10 mt-2 leading-[1.15] text-center lg:text-left">
                                 Descubre tu <span className="italic font-light">estilo</span> personal
@@ -359,19 +382,19 @@ export function HomePage() {
                         {[
                             {
                                 icon: <FontAwesomeIcon icon={faShirt} className="text-2xl" />,
-                                bg: "color-lila-bg",
+                                bg: "bg-amber-100 text-amber-950 dark:bg-amber-900/40 dark:text-amber-200",
                                 title: "Amor a la moda",
                                 text: "Descubre tu propia voz a través de las tendencias: viste con intención, elegancia y una conexión real con lo que te apasiona.",
                             },
                             {
                                 icon: <FontAwesomeIcon icon={faLeaf} className="text-2xl" />,
-                                bg: "color-spinach-bg text-white",
+                                bg: "bg-amber-100 text-amber-950 dark:bg-amber-900/40 dark:text-amber-200",
                                 title: "Búsqueda de estilo",
                                 text: "Un recorrido guiado para encontrar piezas y siluetas que armonicen con tu identidad, tu ritmo y tu esencia única.",
                             },
                             {
                                 icon: <FontAwesomeIcon icon={faHourglassHalf} className="text-2xl" />,
-                                bg: "color-yellow-bg",
+                                bg: "bg-amber-100 text-amber-950 dark:bg-amber-900/40 dark:text-amber-200",
                                 title: "Autoestima y confianza",
                                 text: "Potencia tu seguridad interior y exterior: el verdadero estilo nace de sentirte cómoda y empoderada en tu propia piel.",
                             },
@@ -383,7 +406,7 @@ export function HomePage() {
                                     >
                                         {item.icon}
                                     </div>
-                                    <div className="flex-grow">
+                                    <div className="grow">
                                         <h3 className="text-foreground text-lg title-font font-medium mb-2.5">
                                             {item.title}
                                         </h3>
@@ -398,18 +421,33 @@ export function HomePage() {
                 </div>
             </section>
 
-            {/* ==================== BANDA DE ESTADÍSTICAS ==================== */}
-            <section className="relative bg-primary text-primary-foreground overflow-hidden">
-                <div className="pointer-events-none absolute -top-20 left-[15%] h-56 w-56 rounded-full bg-white/10 blur-3xl animate-pulse-glow" />
-                <div className="pointer-events-none absolute -bottom-24 right-[10%] h-64 w-64 rounded-full bg-white/10 blur-3xl animate-pulse-glow" style={{ animationDelay: "2s" }} />
+            {/*  BANDA DE ESTADÍSTICAS */}
+            <section className="relative w-full overflow-hidden text-white py-16">
+                {/* Imagen de fondo con zoom */}
+                <img
+                    src={pequeniaImg}
+                    alt="Estadísticas Morpho"
+                    className="absolute inset-0 w-full h-full object-cover animate-kenburns"
+                    style={{ objectPosition: "50% 50%" }}
+                    loading="lazy"
+                    decoding="async"
+                />
 
-                <div className="relative max-w-6xl mx-auto px-6 py-14 grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
+                {/* Superposición oscura para legibilidad */}
+                <div className="absolute inset-0 bg-black/75 backdrop-blur-[2px]" />
+
+                {/* Orbes decorativos integrados */}
+                <div className="pointer-events-none absolute -top-20 left-[15%] h-56 w-56 rounded-full bg-primary/25 blur-3xl animate-pulse-glow" />
+                <div className="pointer-events-none absolute -bottom-24 right-[10%] h-64 w-64 rounded-full bg-accent/20 blur-3xl animate-pulse-glow" style={{ animationDelay: "2s" }} />
+
+                {/* Contenido */}
+                <div className="relative z-10 max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-10 text-center">
                     {STATS.map((stat, idx) => (
                         <Reveal key={stat.label} delay={idx * 120}>
-                            <span className="block font-heading text-4xl md:text-5xl font-bold">
+                            <span className="block font-heading text-4xl md:text-5xl font-bold tracking-tight text-white">
                                 <CountUp target={stat.target} suffix={stat.suffix} />
                             </span>
-                            <span className="mt-2 block text-[11px] md:text-xs uppercase tracking-[0.2em] font-medium opacity-85">
+                            <span className="mt-2 block text-[11px] md:text-xs uppercase tracking-[0.2em] font-medium text-gray-200/90">
                                 {stat.label}
                             </span>
                         </Reveal>
