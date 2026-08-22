@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useState } from "react"; //hook que permite agregar variables de estado a un componente funcional
 import { useLocation, useNavigate, Link } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card"; 
 import { cn } from "@/lib/utils.js"
 
 import {
@@ -10,35 +10,45 @@ import {
     FieldDescription,
     FieldGroup,
     FieldLabel,
-} from "@/components/ui/field";
+} from "@/components/ui/field"; //conjunto de componentes
 import { Input } from "@/components/ui/input";
-// Ruta corregida saliendo de 'auth' y entrando a 'context' (o usando @/components/context/AuthContext)
-import { useAuth } from "../context/AuthContext";
+
+import { useAuth } from "../context/AuthContext"; 
 
 export function LoginForm({ className, ...props }) {
-    const { login } = useAuth();
-    const navigate = useNavigate();
-    const location = useLocation();
-    const from = location.state?.from?.pathname || "/";
+    const { login } = useAuth(); //extrae login de useAuth
+    const navigate = useNavigate(); //cambio de pagina
+    const location = useLocation(); //datos de navegacion, guarda location actual
+    const from = location.state?.from?.pathname || "/"; // a donde redirigir al usuario tras un inicio de sesión exitoso
 
+    //guarda los datos
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
+    const [errorEmail, setErrorEmail] = useState("");
     const [loading, setLoading] = useState(false);
 
-    async function handleSubmit(e) {
-        e.preventDefault();
-        setError("");
+    const REGEX_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-        if (!email.trim() || !password.trim()) {
+    async function handleSubmit(p) {
+        p.preventDefault(); //para q no se recargue 
+        setError("");
+        setErrorEmail("");
+
+        const correoTrim = email.trim();
+        if (!correoTrim || !password.trim()) {
             setError("Completa correo y contraseña.");
             return;
         }
+        if (!REGEX_CORREO.test(correoTrim)) {
+            setErrorEmail("Ingresa un correo electrónico válido.");
+            return;
+        }
 
-        setLoading(true);
+        setLoading(true); 
         try {
-            await login(email.trim(), password);
-            navigate(from, { replace: true });
+            await login(correoTrim, password); //espera respuesta, el login es de useAuth
+            navigate(from, { replace: true }); //redirige al usuario
         } catch (err) {
             setError(err.message || "No se pudo iniciar sesión.");
         } finally {
@@ -77,21 +87,20 @@ export function LoginForm({ className, ...props }) {
                                     type="email"
                                     placeholder="nombre@correo.com"
                                     value={email}
-                                    onChange={(e) => setEmail(e.target.value)}
+                                    onChange={(e) => {
+                                        setEmail(e.target.value);
+                                        if (errorEmail) setErrorEmail("");
+                                    }}
+                                    aria-invalid={Boolean(errorEmail)}
                                     required
                                 />
+                                {errorEmail && (
+                                    <p className="text-xs font-medium text-destructive">{errorEmail}</p>
+                                )}
                             </Field>
 
                             <Field>
-                                <div className="flex items-center">
-                                    <FieldLabel htmlFor="password">Contraseña</FieldLabel>
-                                    <a
-                                        href="#"
-                                        className="ml-auto text-xs text-muted-foreground underline-offset-2 hover:text-primary hover:underline"
-                                    >
-                                        ¿Olvidaste tu contraseña?
-                                    </a>
-                                </div>
+                                <FieldLabel htmlFor="password">Contraseña</FieldLabel>
                                 <Input
                                     id="password"
                                     type="password"

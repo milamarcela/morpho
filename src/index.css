@@ -1,51 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #fdfbf7;
-  --foreground: #221e26; 
+  /* Marca Morpho: ciruela profunda, champán y marfil cálido */
+  --background: #fbf8f3;
+  --foreground: #272033;
   --card: #ffffff;
-  --card-foreground: #221e26;
-  
-  --primary: #8d5aae; 
-  --primary-foreground: #ffffff;
-  --secondary: #f2d48d; 
-  --secondary-foreground: #221e26;
-  --muted: #f7edd8; 
-  --muted-foreground: #6b5c6e;
-  --accent: #c8a7d8; 
-  --accent-foreground: #221e26;
-  --border: #e6dfdb;
-  --input: #e6dfdb;
-  --ring: #8d5aae;
+  --card-foreground: #272033;
+  --popover: #ffffff;
+  --popover-foreground: #272033;
+
+  --primary: #6d4494;
+  --primary-foreground: #fdfcff;
+  --secondary: #e9cd93;
+  --secondary-foreground: #453214;
+  --muted: #f2ecdf;
+  --muted-foreground: #756a82;
+  --accent: #ddc9ee;
+  --accent-foreground: #33253f;
+
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: #ffffff;
+
+  --border: #eae2d4;
+  --input: #e5dccd;
+  --ring: #6d4494;
   --radius: 0.75rem;
 }
 
 .dark {
-  --background: #121014;
-  --foreground: #f4f1eb;
-  --card: #1a171f;
-  --card-foreground: #f4f1eb;
-  --popover: #1a171f;
-  --popover-foreground: #f4f1eb;
-  --primary: #c8a7d8; 
-  --primary-foreground: #121014;
-  --secondary: #f2d48d;
-  --secondary-foreground: #121014;
-  --muted: #24202b;
-  --muted-foreground: #c2b7cc;
-  --accent: #8d5aae;
-  --accent-foreground: #ffffff;
+  --background: #15111c;
+  --foreground: #f2eee8;
+  --card: #1e1828;
+  --card-foreground: #f2eee8;
+  --popover: #1e1828;
+  --popover-foreground: #f2eee8;
+
+  --primary: #cbaaf0;
+  --primary-foreground: #241733;
+  --secondary: #d9b878;
+  --secondary-foreground: #241a06;
+  --muted: #292136;
+  --muted-foreground: #beb3ca;
+  --accent: #4b3866;
+  --accent-foreground: #efe8fa;
+
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: #121014;
-  --border: rgba(200, 167, 216, 0.25);
+
+  --border: rgba(203, 170, 240, 0.22);
   --input: rgba(255, 255, 255, 0.1);
-  --ring: #c8a7d8;
+  --ring: #cbaaf0;
 }
 
 @theme inline {
@@ -83,5 +93,163 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
     letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+/* ============================================
+   ANIMACIONES — Morpho
+   ============================================ */
+
+@keyframes morpho-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes morpho-kenburns {
+  from { transform: scale(1) translateY(0); }
+  to { transform: scale(1.14) translateY(-1.5%); }
+}
+
+@keyframes morpho-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-16px) rotate(3deg); }
+}
+
+@keyframes morpho-float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes morpho-bounce-soft {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(8px); opacity: 0.55; }
+}
+
+@keyframes morpho-hero-in {
+  from { opacity: 0; transform: translateY(42px); filter: blur(6px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes morpho-gradient-x {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes morpho-shine {
+  from { transform: translateX(-150%) skewX(-20deg); }
+  to { transform: translateX(250%) skewX(-20deg); }
+}
+
+@keyframes morpho-pulse-glow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.06); }
+}
+
+@keyframes morpho-scroll-line {
+  0% { transform: scaleY(0); transform-origin: top; }
+  45% { transform: scaleY(1); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+@layer utilities {
+  /* Paleta de marca usada por acentos y secciones especiales */
+  .color-grape-bg { background-color: var(--primary); }
+  .color-lila-bg { background-color: var(--accent); }
+  .color-lila-text { color: var(--primary); }
+  .color-spinach-bg { background-color: #6f9160; }
+  .color-yellow-bg { background-color: var(--secondary); }
+
+  /*
+   * Tipografía para precios: sans geométrica, peso alto y cifras tabulares.
+   * Cormorant Garamond (font-heading) tiene numerales finos que se ven débiles
+   * para montos; los precios siempre deben usar esta clase.
+   */
+  .price-tag {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .animate-marquee { animation: morpho-marquee 30s linear infinite; }
+  .animate-marquee:hover { animation-play-state: paused; }
+  .animate-kenburns { animation: morpho-kenburns 16s ease-out forwards; }
+  .animate-float { animation: morpho-float 7s ease-in-out infinite; }
+  .animate-float-soft { animation: morpho-float-soft 5s ease-in-out infinite; }
+  .animate-bounce-soft { animation: morpho-bounce-soft 2.2s ease-in-out infinite; }
+  .animate-hero-in { animation: morpho-hero-in 1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .animate-gradient-x { background-size: 220% 220%; animation: morpho-gradient-x 7s ease infinite; }
+  .animate-pulse-glow { animation: morpho-pulse-glow 6s ease-in-out infinite; }
+  .animate-scroll-line { animation: morpho-scroll-line 2.4s ease-in-out infinite; }
+
+  /* Efecto de brillo que recorre botones/cards al hover */
+  .shine-hover { position: relative; overflow: hidden; }
+  .shine-hover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: translateX(-150%) skewX(-20deg);
+  }
+  .shine-hover:hover::after { animation: morpho-shine 0.9s ease forwards; }
+
+  /* Texto con gradiente animado */
+  .text-gradient-animated {
+    background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary), var(--primary));
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: morpho-gradient-x 8s ease infinite;
+  }
+}
+
+/* Scroll reveal (controlado por IntersectionObserver desde <Reveal/>) */
+.reveal {
+  opacity: 0;
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-up { transform: translateY(38px); }
+.reveal-down { transform: translateY(-32px); }
+.reveal-left { transform: translateX(-44px); }
+.reveal-right { transform: translateX(44px); }
+.reveal-zoom { transform: scale(0.9); }
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Scrollbar oculta para la cinta marquee */
+.scrollbar-none { scrollbar-width: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.is-visible {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+  .animate-marquee,
+  .animate-kenburns,
+  .animate-float,
+  .animate-float-soft,
+  .animate-bounce-soft,
+  .animate-hero-in,
+  .animate-gradient-x,
+  .animate-pulse-glow,
+  .animate-scroll-line,
+  .text-gradient-animated {
+    animation: none !important;
   }
 }

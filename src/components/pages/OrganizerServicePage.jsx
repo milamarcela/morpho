@@ -12,8 +12,6 @@ import {
 import { Alert } from "../ui/alert";
 import { getOrganizerById } from "../services/organizersService";
 
-const IMAGE_URL = import.meta.env.VITE_IMAGE_URL;
-
 export function OrganizerDetailPage() {
     const { id } = useParams();
     const [organizer, setOrganizer] = useState(null);

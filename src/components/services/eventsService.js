@@ -35,3 +35,20 @@ export async function getServiciosActivos() {
         throw new Error("Error al obtener los servicios");
     }
 }
+
+/**
+ * Detalle de un servicio. Si el endpoint individual no está disponible,
+ * hace fallback buscando el servicio dentro del listado de activos.
+ */
+export async function getServicioById(id) {
+    try {
+        const response = await fetch(`${API_URL}/servicios/${id}`);
+        if (!response.ok) throw new Error();
+        const data = await response.json();
+        return data?.data ?? data;
+    } catch {
+        const todos = await getServiciosActivos(); // si también falla, propaga su error
+        const lista = todos.data ?? todos;
+        return lista.find((s) => String(s.id) === String(id)) ?? null;
+    }
+}

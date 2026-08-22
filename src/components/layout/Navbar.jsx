@@ -5,8 +5,6 @@ import {
     X,
     User,
     LogOut,
-    LayoutDashboard,
-    CalendarDays,
     Sun,
     Moon,
     LogIn,
@@ -14,6 +12,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth, ROLES } from "@/components/context/AuthContext";
+import { Logo } from "@/components/brand/Logo";
 
 export function Navbar() {
     const { user, isAuthenticated, hasRole, logout } = useAuth();
@@ -83,13 +82,8 @@ export function Navbar() {
                 
                 {/* ZONA IZQUIERDA: Logo */}
                 <div className="flex items-center gap-4 shrink-0 z-10">
-                    <Link to="/" className="flex items-center gap-2">
-                        <span className="h-8 w-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-heading font-bold text-sm">
-                            M
-                        </span>
-                        <span className="font-heading text-xl font-bold tracking-wider text-foreground hidden sm:inline">
-                            MORPHO
-                        </span>
+                    <Link to="/" className="flex items-center gap-2 text-foreground">
+                        <Logo markClassName="h-9 w-9 transition-transform duration-300 hover:-rotate-6" />
                     </Link>
                 </div>
 
@@ -157,7 +151,7 @@ export function Navbar() {
                                     <>
                                         <div className="px-4 py-3 border-b border-border text-sm text-foreground">
                                             <div className="font-medium truncate">{user?.nombre || "Usuario"}</div>
-                                            <div className="truncate text-xs text-muted-foreground">{user?.email || "correo@ejemplo.com"}</div>
+                                            <div className="truncate text-xs text-muted-foreground">{user?.correo || "correo@ejemplo.com"}</div>
                                         </div>
                                         <ul className="p-2 text-sm text-foreground font-medium space-y-1" aria-labelledby="avatarButton">
                                             <li>
@@ -303,12 +297,12 @@ export function Navbar() {
                     ) : (
                         <div className="flex flex-col gap-2 pt-1">
                             <Button asChild variant="outline" className="rounded-full">
-                                <Link to="/src/components/pages/LoginPage.jsx" onClick={() => setMenuAbierto(false)}>
+                                <Link to="/login" onClick={() => setMenuAbierto(false)}>
                                     Iniciar sesión
                                 </Link>
                             </Button>
                             <Button asChild className="rounded-full">
-                                <Link to="/src/components/pages/RegistroPage.jsx" onClick={() => setMenuAbierto(false)}>
+                                <Link to="/registro" onClick={() => setMenuAbierto(false)}>
                                     Registrarse
                                 </Link>
                             </Button>

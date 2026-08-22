@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Mail, MapPin, Phone, ArrowUpRight } from "lucide-react";
+import { Logo } from "@/components/brand/Logo";
 
 const SEASONS = [
     { name: "Primavera", token: "var(--chart-1)" },
@@ -63,13 +64,8 @@ export function Footer() {
                 <div className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] gap-12 md:gap-8">
                     {/* Marca */}
                     <div className="space-y-4">
-                        <Link to="/" className="inline-flex items-center gap-2 group">
-                            <span className="h-9 w-9 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-heading font-bold text-sm transition-transform duration-300 group-hover:-rotate-6">
-                                M
-                            </span>
-                            <span className="font-heading text-xl font-bold tracking-wider text-foreground">
-                                MORPHO
-                            </span>
+                        <Link to="/" className="inline-flex items-center gap-2 group text-foreground">
+                            <Logo markClassName="h-10 w-10 transition-transform duration-300 group-hover:-rotate-6" />
                         </Link>
                         <p className="font-body text-sm text-muted-foreground leading-relaxed max-w-xs">
                             Asesoría de imagen y colorimetría personal — descubre la paleta,
