@@ -2,8 +2,6 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
-
 :root {
   /* El navegador pinta controles nativos (selects, scrollbars) acordes al tema */
   color-scheme: light;
@@ -75,7 +73,7 @@
 @theme inline {
   --font-heading: 'Cormorant Garamond', serif;
   --font-sans: 'Plus Jakarta Sans', sans-serif;
-  
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -100,11 +98,18 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
-    @apply bg-background text-foreground font-sans; /* Usa Plus Jakarta Sans por defecto en los párrafos */
+    @apply bg-background text-foreground font-sans;
+    /* Usa Plus Jakarta Sans por defecto en los párrafos */
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-heading);
     letter-spacing: -0.01em;
   }
@@ -120,64 +125,157 @@
    ============================================ */
 
 @keyframes morpho-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @keyframes morpho-kenburns {
-  from { transform: scale(1) translateY(0); }
-  to { transform: scale(1.14) translateY(-1.5%); }
+  from {
+    transform: scale(1) translateY(0);
+  }
+
+  to {
+    transform: scale(1.14) translateY(-1.5%);
+  }
 }
 
 @keyframes morpho-float {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-16px) rotate(3deg); }
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-16px) rotate(3deg);
+  }
 }
 
 @keyframes morpho-float-soft {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
 }
 
 @keyframes morpho-bounce-soft {
-  0%, 100% { transform: translateY(0); opacity: 1; }
-  50% { transform: translateY(8px); opacity: 0.55; }
+
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateY(8px);
+    opacity: 0.55;
+  }
 }
 
 @keyframes morpho-hero-in {
-  from { opacity: 0; transform: translateY(42px); filter: blur(6px); }
-  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+  from {
+    opacity: 0;
+    transform: translateY(42px);
+    filter: blur(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
 }
 
 @keyframes morpho-gradient-x {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 @keyframes morpho-shine {
-  from { transform: translateX(-150%) skewX(-20deg); }
-  to { transform: translateX(250%) skewX(-20deg); }
+  from {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+
+  to {
+    transform: translateX(250%) skewX(-20deg);
+  }
 }
 
 @keyframes morpho-pulse-glow {
-  0%, 100% { opacity: 0.5; transform: scale(1); }
-  50% { opacity: 0.9; transform: scale(1.06); }
+
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
 }
 
 @keyframes morpho-scroll-line {
-  0% { transform: scaleY(0); transform-origin: top; }
-  45% { transform: scaleY(1); transform-origin: top; }
-  55% { transform: scaleY(1); transform-origin: bottom; }
-  100% { transform: scaleY(0); transform-origin: bottom; }
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
 }
 
 @layer utilities {
+
   /* Paleta de marca usada por acentos y secciones especiales */
-  .color-grape-bg { background-color: var(--primary); }
-  .color-lila-bg { background-color: var(--accent); }
-  .color-lila-text { color: var(--primary); }
-  .color-spinach-bg { background-color: #6f9160; }
-  .color-yellow-bg { background-color: var(--secondary); }
+  .color-grape-bg {
+    background-color: var(--primary);
+  }
+
+  .color-lila-bg {
+    background-color: var(--accent);
+  }
+
+  .color-lila-text {
+    color: var(--primary);
+  }
+
+  .color-spinach-bg {
+    background-color: #6f9160;
+  }
+
+  .color-yellow-bg {
+    background-color: var(--secondary);
+  }
 
   /*
    * Tipografía para precios: sans geométrica, peso alto y cifras tabulares.
@@ -191,19 +289,53 @@
     font-variant-numeric: tabular-nums lining-nums;
   }
 
-  .animate-marquee { animation: morpho-marquee 30s linear infinite; }
-  .animate-marquee:hover { animation-play-state: paused; }
-  .animate-kenburns { animation: morpho-kenburns 16s ease-out forwards; }
-  .animate-float { animation: morpho-float 7s ease-in-out infinite; }
-  .animate-float-soft { animation: morpho-float-soft 5s ease-in-out infinite; }
-  .animate-bounce-soft { animation: morpho-bounce-soft 2.2s ease-in-out infinite; }
-  .animate-hero-in { animation: morpho-hero-in 1s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .animate-gradient-x { background-size: 220% 220%; animation: morpho-gradient-x 7s ease infinite; }
-  .animate-pulse-glow { animation: morpho-pulse-glow 6s ease-in-out infinite; }
-  .animate-scroll-line { animation: morpho-scroll-line 2.4s ease-in-out infinite; }
+  .animate-marquee {
+    animation: morpho-marquee 30s linear infinite;
+  }
+
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+
+  .animate-kenburns {
+    animation: morpho-kenburns 16s ease-out forwards;
+  }
+
+  .animate-float {
+    animation: morpho-float 7s ease-in-out infinite;
+  }
+
+  .animate-float-soft {
+    animation: morpho-float-soft 5s ease-in-out infinite;
+  }
+
+  .animate-bounce-soft {
+    animation: morpho-bounce-soft 2.2s ease-in-out infinite;
+  }
+
+  .animate-hero-in {
+    animation: morpho-hero-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-gradient-x {
+    background-size: 220% 220%;
+    animation: morpho-gradient-x 7s ease infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: morpho-pulse-glow 6s ease-in-out infinite;
+  }
+
+  .animate-scroll-line {
+    animation: morpho-scroll-line 2.4s ease-in-out infinite;
+  }
 
   /* Efecto de brillo que recorre botones/cards al hover */
-  .shine-hover { position: relative; overflow: hidden; }
+  .shine-hover {
+    position: relative;
+    overflow: hidden;
+  }
+
   .shine-hover::after {
     content: "";
     position: absolute;
@@ -212,7 +344,10 @@
     background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
     transform: translateX(-150%) skewX(-20deg);
   }
-  .shine-hover:hover::after { animation: morpho-shine 0.9s ease forwards; }
+
+  .shine-hover:hover::after {
+    animation: morpho-shine 0.9s ease forwards;
+  }
 
   /* Texto con gradiente animado */
   .text-gradient-animated {
@@ -233,27 +368,50 @@
     transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
-.reveal-up { transform: translateY(38px); }
-.reveal-down { transform: translateY(-32px); }
-.reveal-left { transform: translateX(-44px); }
-.reveal-right { transform: translateX(44px); }
-.reveal-zoom { transform: scale(0.9); }
+
+.reveal-up {
+  transform: translateY(38px);
+}
+
+.reveal-down {
+  transform: translateY(-32px);
+}
+
+.reveal-left {
+  transform: translateX(-44px);
+}
+
+.reveal-right {
+  transform: translateX(44px);
+}
+
+.reveal-zoom {
+  transform: scale(0.9);
+}
+
 .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
 
 /* Scrollbar oculta para la cinta marquee */
-.scrollbar-none { scrollbar-width: none; }
-.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
+
   .reveal,
   .reveal.is-visible {
     transition: none;
     opacity: 1;
     transform: none;
   }
+
   .animate-marquee,
   .animate-kenburns,
   .animate-float,

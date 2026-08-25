@@ -43,6 +43,7 @@ export function PerfilPage() {
             }
         }
         cargarPerfil();
+        //Otra vez el disable para la proxima lineaaaaa
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 

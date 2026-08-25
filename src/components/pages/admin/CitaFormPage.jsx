@@ -29,7 +29,13 @@ const FORM_VACIO = {
     adicionalIds: [],
 };
 
-export function CitaFormPage() {
+/**
+ * Formulario de cita reutilizable.
+ * - destino: a dónde volver al guardar/cancelar (por defecto el panel admin).
+ * - empleadoIdRestringido: si se indica, solo permite editar citas asignadas
+ *   a ese empleado (usado por el panel del empleado).
+ */
+export function CitaFormPage({ destino = "/admin/citas", empleadoIdRestringido = null }) {
     const { id } = useParams();
     const esEdicion = !!id;
     const navigate = useNavigate();
@@ -48,16 +54,17 @@ export function CitaFormPage() {
     const [cargandoAgenda, setCargandoAgenda] = useState(false);
     const [cargandoCita, setCargandoCita] = useState(esEdicion);
     const [noEditable, setNoEditable] = useState(false);
+    const [sinPermiso, setSinPermiso] = useState(false);
 
     const [disponibilidad, setDisponibilidad] = useState({ verificando: false, disponible: null, motivo: "" });
     const [errores, setErrores] = useState({});
     const [guardando, setGuardando] = useState(false);
 
-    // Evita que el chequeo de disponibilidad corra mientras se hidrata el formulario de edición.
+    // Evita que el chequeo de disponibilidad corra mientras se carga el formulario de edición
     const hidratandoRef = useRef(esEdicion);
     const timerDispRef = useRef(null);
 
-    // ---------- Carga inicial ----------
+    // Carga inicial
     useEffect(() => {
         let vigente = true;
         (async () => {
@@ -78,11 +85,18 @@ export function CitaFormPage() {
                     const cita = await getCita(id);
                     if (!vigente) return;
                     setCitaOriginal(cita);
+                    if (
+                        empleadoIdRestringido != null &&
+                        Number(cita.empleadoId) !== Number(empleadoIdRestringido)
+                    ) {
+                        setSinPermiso(true);
+                        return;
+                    }
                     if (!cita.estadoCita?.permiteEdicion) {
                         setNoEditable(true);
                         return;
                     }
-                    // El API no puebla los adicionales de la cita: se hidratan defensivamente.
+                    // El API no llena los adicionales de la cita
                     const idsHidratados = (cita.adicionales ?? [])
                         .map((ad) => ad.adicional?.id ?? ad.adicionalId ?? ad.id)
                         .filter((v) => v != null);
@@ -118,10 +132,12 @@ export function CitaFormPage() {
         return () => {
             vigente = false;
         };
+        // ya sirveeeee, es para deshabilitar el aviso eslint-disable
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [id]);
+    }, [id]); //Cierra el hook indicando que el código dentro del useEffect 
+    //solo se volverá a ejecutar si la variable id cambia
 
-    // ---------- Agenda del empleado según servicio/empleado/fecha ----------
+    // Agenda del empleado según servicio,empleado y fecha
     useEffect(() => {
         if (!form.empleadoId || !form.fecha) {
             setAgenda(null);
@@ -138,7 +154,7 @@ export function CitaFormPage() {
         };
     }, [form.empleadoId, form.fecha]);
 
-    // ---------- Selecciones derivadas ----------
+    // Selecciones derivadas 
     const servicioSel = useMemo(() => servicios.find((s) => s.id === Number(form.servicioId)), [servicios, form.servicioId]);
     const duracionMinutos = Number(servicioSel?.duracionMinutos ?? 0);
     const precioServicio = Number(servicioSel?.precioBase ?? 0);
@@ -153,7 +169,7 @@ export function CitaFormPage() {
     const costoTotal = precioServicio + costoAdicionales;
     const horaFin = form.horaInicio && duracionMinutos > 0 ? sumarMinutos(form.horaInicio, duracionMinutos) : "";
 
-    // ---------- Chequeo de disponibilidad contra el API ----------
+    // Chequeo de disponibilidad en el api
     useEffect(() => {
         if (hidratandoRef.current || !form.servicioId || !form.empleadoId || !form.fecha || !form.horaInicio || !horaFin) {
             setDisponibilidad({ verificando: false, disponible: null, motivo: "" });
@@ -253,7 +269,7 @@ export function CitaFormPage() {
                 observaciones: form.observaciones.trim() || null,
                 adicionalIds: form.adicionalIds,
             };
-            // El DTO de creación incluye estos campos; el de edición los rechaza.
+            // El DTO de creación incluye estos campos, el de edición los rechaza.
             if (esEdicion) {
                 await actualizarCita(id, payload);
                 toast.success("Cita actualizada correctamente.");
@@ -263,7 +279,7 @@ export function CitaFormPage() {
                 await crearCita(payload);
                 toast.success("Cita registrada correctamente.");
             }
-            navigate("/admin/citas");
+            navigate(destino);
         } catch (err) {
             toast.error(err.message || "No se pudo guardar la cita.");
         } finally {
@@ -285,7 +301,20 @@ export function CitaFormPage() {
                 <CircleX className="h-8 w-8 text-destructive" />
                 <p className="text-sm font-medium">Esta cita no admite edición.</p>
                 <p className="text-xs text-muted-foreground">Solo las citas en estados editables pueden modificarse.</p>
-                <Button variant="outline" className="rounded-full" onClick={() => navigate("/admin/citas")}>
+                <Button variant="outline" className="rounded-full" onClick={() => navigate(destino)}>
+                    Volver al listado
+                </Button>
+            </div>
+        );
+    }
+
+    if (sinPermiso) {
+        return (
+            <div className="py-16 flex flex-col items-center gap-3 text-center rounded-2xl border border-dashed border-border">
+                <CircleX className="h-8 w-8 text-destructive" />
+                <p className="text-sm font-medium">No puedes editar esta cita.</p>
+                <p className="text-xs text-muted-foreground">Solo puedes modificar citas que están asignadas a ti.</p>
+                <Button variant="outline" className="rounded-full" onClick={() => navigate(destino)}>
                     Volver al listado
                 </Button>
             </div>
@@ -294,7 +323,7 @@ export function CitaFormPage() {
 
     return (
         <form onSubmit={handleSubmit} className="grid lg:grid-cols-5 gap-6 items-start">
-            {/* Columna izquierda: datos */}
+            {/* Columna izquierda en datos */}
             <div className="lg:col-span-3 space-y-4 bg-card border border-border rounded-2xl p-6 shadow-xs">
                 <h2 className="text-lg font-heading font-bold flex items-center gap-2">
                     <CalendarPlus className="h-5 w-5 text-primary" />
@@ -454,7 +483,7 @@ export function CitaFormPage() {
                 </div>
             </div>
 
-            {/* Columna derecha: resumen */}
+            {/* Columna derecha, q es el resumen */}
             <div className="lg:col-span-2 space-y-4 lg:sticky lg:top-24">
                 <div className="bg-card border border-border rounded-2xl p-6 shadow-xs space-y-3">
                     <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Resumen de la cita</h3>
@@ -477,13 +506,12 @@ export function CitaFormPage() {
                 {/* Estado de disponibilidad */}
                 {form.horaInicio && (
                     <div
-                        className={`rounded-xl border px-4 py-3 text-sm flex items-start gap-2 ${
-                            disponibilidad.verificando
+                        className={`rounded-xl border px-4 py-3 text-sm flex items-start gap-2 ${disponibilidad.verificando
                                 ? "border-border bg-muted text-muted-foreground"
                                 : disponibilidad.disponible
-                                  ? "border-emerald-300 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
-                                  : "border-red-300 bg-red-500/10 text-red-600 dark:text-red-400"
-                        }`}
+                                    ? "border-emerald-300 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                                    : "border-red-300 bg-red-500/10 text-red-600 dark:text-red-400"
+                            }`}
                     >
                         {disponibilidad.verificando ? (
                             <>
@@ -509,7 +537,7 @@ export function CitaFormPage() {
                 )}
 
                 <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
-                    <Button type="button" variant="outline" className="rounded-full" onClick={() => navigate("/admin/citas")} disabled={guardando}>
+                    <Button type="button" variant="outline" className="rounded-full" onClick={() => navigate(destino)} disabled={guardando}>
                         Cancelar
                     </Button>
                     <Button type="submit" className="rounded-full px-6" disabled={guardando || disponibilidad.verificando || disponibilidad.disponible === false}>

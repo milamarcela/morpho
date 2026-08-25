@@ -31,8 +31,8 @@ export function AgendaDiariaPage() {
     }, [fecha]);
 
     /**
-     * Filas de tiempo (PASO minutos) cubriendo todos los rangos de atención del día,
-     * y celdas por empleado con citas/restricciones.
+     * Filas de tiempo cubriendo los rangos de atención del día,
+     * y celdas por empleado con citas/restricciones
      */
     const { filas, rangoMin } = useMemo(() => {
         const horarios = agenda?.horarios ?? [];
@@ -52,7 +52,7 @@ export function AgendaDiariaPage() {
         [agenda]
     );
 
-    /** Busca la cita que ocupa el inicio de esta fila en este empleado. */
+    /** Busca la cita que ocupa el inicio de esta fila en este empleado*/
     function citaEnSlot(emp, minuto) {
         return emp.citas?.find(
             (c) => c.estadoCita && horaAMinutos(c.horaInicio) <= minuto && minuto < horaAMinutos(c.horaFin)
@@ -141,7 +141,7 @@ export function AgendaDiariaPage() {
                                         {minutosAHora(minuto)}
                                     </td>
                                     {empleados.map((emp) => {
-                                        // La cita se dibuja una sola vez, en su fila de inicio.
+                                        // La cita se ve una sola vez en su fila de inicio.
                                         const citaInicio = emp.citas?.find((c) => horaAMinutos(c.horaInicio) === minuto);
                                         const ocupado = citaEnSlot(emp, minuto);
                                         const restringido = !ocupado && restriccionEnSlot(emp, minuto);

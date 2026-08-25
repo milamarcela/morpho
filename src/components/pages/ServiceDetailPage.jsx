@@ -138,22 +138,34 @@ export function ServiceDetailPage() {
                             </div>
                         )}
 
-                        {/* GRID DE METADATOS */}
+                        {/* Sección de rejilla: muestra 1 columna en celular y 2 columnas en pantallas pequeñas en adelante */}
                         <div className="grid gap-6 sm:grid-cols-2 pt-2 border-t border-border/40">
+
+                            {/* Tarjeta contenedora del dato (Flexbox para alinear el icono al lado del texto) */}
                             <div className="flex items-start gap-3 bg-secondary/20 p-4 rounded-xl border border-border/40">
+
+                                {/* Icono de calendario (Lucide React), no se encoge y se desfasó 0.5px hacia abajo */}
                                 <CalendarDays className="h-5 w-5 text-primary mt-0.5 shrink-0" />
+
+                                {/* Contenedor de los textos del bloque */}
                                 <div>
-                                    <span className="block text-xs uppercase tracking-wider text-muted-foreground font-semibold">Fecha y Hora</span>
+                                    {/* Etiqueta pequeño en mayúsculas*/}
+                                    <span className="block text-xs uppercase tracking-wider text-muted-foreground font-semibold">
+                                        Fecha y Hora
+                                    </span>
+
+                                    {/* Formateo dinámico de la fecha devuelta por el (event.date) */}
                                     <span className="font-body text-foreground font-medium">
                                         {new Date(event.date).toLocaleDateString("es-CR", {
-                                            day: "2-digit",
-                                            month: "long",
-                                            year: "numeric",
-                                            hour: "2-digit",
-                                            minute: "2-digit"
+                                            day: "2-digit",     // Muestra el día con 2 dígitos
+                                            month: "long",      // Muestra el mes completo con texto 
+                                            year: "numeric",    // Muestra el año completo 
+                                            hour: "2-digit",    // Muestra la hora a 2 dígitos 
+                                            minute: "2-digit"   // Muestra los minutos a 2 dígitos 
                                         })}
                                     </span>
                                 </div>
+
                             </div>
 
                             <div className="flex items-start gap-3 bg-secondary/20 p-4 rounded-xl border border-border/40">

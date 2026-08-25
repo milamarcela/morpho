@@ -13,7 +13,7 @@ export function LoginToast() {
             setDatos({ nombre: location.state.nombre, rol: location.state.rol });
             setVisible(true);
 
-            // Limpia el state para que no vuelva a aparecer al navegar
+            // Limpia el state 
             navigate(location.pathname, { replace: true, state: {} });
 
             const timer = setTimeout(() => setVisible(false), 4500);

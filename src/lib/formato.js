@@ -22,7 +22,7 @@ export function formatearDuracion(minutos) {
 export function parsearFecha(fechaISO) {
     if (!fechaISO) return null;
     const [y, m, d] = fechaISO.split("-").map(Number);
-    // Se usa UTC para no desplazar el día por zona horaria.
+    // Se usa UTC para no desplazar el día por zona horaria
     const date = new Date(Date.UTC(y, m - 1, d));
     const fechaCorta = `${String(d).padStart(2, "0")}/${String(m).padStart(2, "0")}/${y}`;
     const diaSemana = new Intl.DateTimeFormat("es-CR", { weekday: "long", timeZone: "UTC" }).format(date);
@@ -58,7 +58,7 @@ export function minutosAHora(minutos) {
     return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
 }
 
-/** Fecha de hoy en formato "YYYY-MM-DD" local. */
+/** Fecha de hoy en formato "YYYY-MM-DD". */
 export function hoyISO() {
     const ahora = new Date();
     const y = ahora.getFullYear();
@@ -67,7 +67,7 @@ export function hoyISO() {
     return `${y}-${m}-${d}`;
 }
 
-/** Número de día de semana ISO desde "YYYY-MM-DD" (lunes=1 … domingo=7). */
+/** Número de día de semana ISO desde "YYYY-MM-DD", no sabia como hacer esto pero Luis me enseñó. */
 export function diaSemanaDeFecha(fechaISO) {
     const [y, m, d] = fechaISO.split("-").map(Number);
     const diaJS = new Date(Date.UTC(y, m - 1, d)).getUTCDay();

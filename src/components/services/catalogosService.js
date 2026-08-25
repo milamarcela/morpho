@@ -97,5 +97,16 @@ export async function subirImagen(file, previousFileName = null) {
     if (!response.ok || body?.success === false) {
         throw new Error(body?.message || "No se pudo subir la imagen.");
     }
-    return body.data; // { fileName }
+
+    // El API puede responder { data: { fileName } }, { data: "nombre" },
+    // { fileName } o un string plano; se normaliza siempre a { fileName }.
+    const resultado = body?.data ?? body;
+    const nombre =
+        typeof resultado === "string"
+            ? resultado
+            : resultado?.fileName ?? resultado?.name ?? resultado?.url;
+    if (!nombre) {
+        throw new Error("El servidor no devolvió el nombre del archivo de imagen.");
+    }
+    return { fileName: nombre };
 }

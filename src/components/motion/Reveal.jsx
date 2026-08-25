@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 /**
  * Revela su contenido cuando entra en el viewport.
- * Variantes: up | down | left | right | zoom
+ * Opciones: up down left right zoom
  */
 export function Reveal({
     children,

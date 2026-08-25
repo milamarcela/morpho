@@ -9,8 +9,7 @@ const SEASONS = [
     { name: "Invierno", token: "var(--chart-4)" },
 ];
 
-// lucide-react v1 eliminó todos los íconos de marcas registradas (Instagram, Facebook, etc.)
-// por temas legales, así que estos dos se definen como SVG propio en vez de importarlos.
+//Iconos del footer 
 function InstagramIcon(props) {
     return (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -32,7 +31,7 @@ function FacebookIcon(props) {
 const SOCIALS = [
     { icon: InstagramIcon, href: "https://instagram.com", label: "Instagram" },
     { icon: FacebookIcon, href: "https://facebook.com", label: "Facebook" },
-    { icon: Mail, href: "mailto:hola@morpho.com", label: "Correo" },
+    { icon: Mail, href: "https://mail.google.com", label: "Correo" },
 ];
 
 const NAV_COLUMNS = [
@@ -57,7 +56,7 @@ const NAV_COLUMNS = [
 export function Footer() {
     return (
         <footer className="relative overflow-hidden border-t border-border bg-background">
-            {/* Halo de color sutil, coherente con el hero */}
+            {/* Halo para shine*/}
             <div className="pointer-events-none absolute -top-24 left-1/2 h-72 w-[36rem] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl" />
 
             <div className="relative max-w-7xl mx-auto px-6 pt-16 pb-8">
@@ -68,11 +67,11 @@ export function Footer() {
                             <Logo markClassName="h-10 w-10 transition-transform duration-300 group-hover:-rotate-6" />
                         </Link>
                         <p className="font-body text-sm text-muted-foreground leading-relaxed max-w-xs">
-                            Asesoría de imagen y colorimetría personal — descubre la paleta,
+                            Asesoría de imagen y colorimetría personal, descubre la paleta,
                             las formas y el estilo que ya son tuyos.
                         </p>
 
-                        {/* Swatches de estación — firma visual de la marca */}
+                        {/* Colores de estacion */}
                         <div className="flex items-center gap-2 pt-1">
                             {SEASONS.map((season) => (
                                 <span
@@ -123,7 +122,7 @@ export function Footer() {
                             </li>
                         </ul>
 
-                        {/* Íconos sociales con transición de elevación y color */}
+                        {/* Íconos con transición */}
                         <div className="flex items-center gap-2 mt-5">
                             {SOCIALS.map(({ icon: Icon, href, label }) => (
                                 <a
@@ -141,7 +140,7 @@ export function Footer() {
                     </div>
                 </div>
 
-                {/* Línea inferior */}
+                {/* Línea de abajo del texto */}
                 <div className="mt-14 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3">
                     <p className="text-xs text-muted-foreground font-body">
                         &copy; {new Date().getFullYear()} Morpho. Todos los derechos reservados.

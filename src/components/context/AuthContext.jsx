@@ -21,7 +21,7 @@ export function AuthProvider({ children }) {
 
     useEffect(() => {
         async function cargarSesion() {
-            // Catálogo de roles: siempre desde el API (nunca almacenado localmente).
+            // Catálogo de roles (RECUERDA BEBAAA siempre desde el API)
             try {
                 const catalogo = await getRoles();
                 setRoles(catalogo);
@@ -45,7 +45,8 @@ export function AuthProvider({ children }) {
             }
         }
         cargarSesion();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+        //no se pq esto no sirve JAJAJAJ
+        // eslint-disable-next-line react-hooks/exhaustive-deps 
     }, []);
 
     async function login(correo, password) {
@@ -54,12 +55,12 @@ export function AuthProvider({ children }) {
         localStorage.setItem("token", nuevoToken);
         setToken(nuevoToken);
 
-        // El login solo devuelve el token, así que pedimos el perfil aparte
+        // El login solo devuelve el token pedimos el perfil aparte
         const perfil = await getUsuarioAutenticado(nuevoToken);
         const usuario = perfil.user ?? perfil;
         setUser(usuario);
 
-        // Refrescamos el catálogo de roles por si cambió en el API
+        // Refrescar el catálogo de roles por si cambió en el api
         getRoles()
             .then(setRoles)
             .catch(() => {});
@@ -73,8 +74,8 @@ export function AuthProvider({ children }) {
         setUser(null);
     }
 
-    // Resuelve el nombre del rol del usuario usando el catálogo obtenido del API.
-    // Soporta user.rol como objeto ({ id, nombre }), como string o un rolId plano.
+    // Busca el nombre del rol del usuario usando el catálogo del API
+    // Busca user.rol como objeto  id, nombre , como string o un rolId plano.
     function resolverRolNombre(usuario) {
         if (!usuario) return null;
         const rolId = usuario.rolId ?? usuario.rol?.id;

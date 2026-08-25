@@ -77,11 +77,11 @@ export function CitasAdminPage() {
     }
 
     /**
-     * Transiciones válidas según el flujo del enunciado:
-     *   Pendiente → Confirmada | En proceso
-     *   Confirmada → En proceso | Finalizada
-     *   En proceso → Finalizada
-     * Cualquiera de esas puede ir a Cancelada; Finalizada y Cancelada son finales.
+     * Transiciones válidas según el flujo
+     *   Pendiente a Confirmada pasa a En proceso
+     *   Confirmada a En proceso pasa a Finalizada
+     *   En proceso a Finalizada
+     * Cualquiera de esas puede ir a Cancelada, las de Finalizada y Cancelada son finales.
      */
     function calcularEstadosValidos(estadoActual) {
         const nombre = estadoActual?.nombre?.toLowerCase();
@@ -129,7 +129,7 @@ export function CitasAdminPage() {
         }
         setProcesandoCancelacion(true);
         try {
-            // Pendiente usa el endpoint con motivo; los demás estados cambian directo a Cancelada.
+            // Pendiente usa el endpoint con motivo, los demás estados cambian directo a Cancelada.
             if (cancelacion.cita.estadoCita?.permiteCancelacionCliente) {
                 await cancelarCita(cancelacion.cita.id, motivo.trim());
             } else {

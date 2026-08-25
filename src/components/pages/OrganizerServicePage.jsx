@@ -64,7 +64,7 @@ export function OrganizerDetailPage() {
 
     return (
         <div className="w-full">
-            {/* HERO / HEADER SECTION ESTILIZADO */}
+            {/* HERO SECTION */}
             <section className="relative bg-card text-card-foreground pt-12 pb-16 px-6 lg:px-12 border-b border-border overflow-hidden">
                 <div className="max-w-5xl mx-auto space-y-6">
                     <Button asChild variant="outline" className="rounded-full">
@@ -90,7 +90,7 @@ export function OrganizerDetailPage() {
                 </div>
             </section>
 
-            {/* CONTENIDO DETALLADO */}
+            {/* CONTENIDO */}
             <section className="py-12 px-6 max-w-5xl mx-auto space-y-8">
                 <Card className="overflow-hidden border-border/60 bg-card shadow-lg rounded-2xl">
                     <CardHeader className="border-b border-border/40 bg-muted/20 pb-6">

@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 
 /**
- * Maneja el modo claro/oscuro: respeta la preferencia del sistema la primera
- * vez, la recuerda en localStorage después, y aplica/quita la clase "dark"
- * en <html> (que es lo que tu globals.css espera con `.dark { ... }`).
+ * Maneja el modo claro y oscuro, este respeta la preferencia del sistema la primera
+ * vez, la recuerda en localStorage después, y aplica o quita la clase "dark"
+ * en html (que es lo que el globals.css espera con .dark { ... }).
  */
 export function useTheme() {
     const [theme, setTheme] = useState(() => {

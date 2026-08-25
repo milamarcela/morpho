@@ -58,6 +58,7 @@ export function LoginForm({ className, ...props }) {
     }
 
     return (
+        //Ingresar a la cuenta, formulario
         <div className={cn("flex flex-col gap-6", className)} {...props}>
             <Card className="overflow-hidden p-0 border-border">
                 <CardContent className="grid p-0 md:grid-cols-2">

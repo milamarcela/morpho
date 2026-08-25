@@ -59,6 +59,7 @@ export function Navbar() {
         { to: "/", label: "Inicio", show: "public" },
         { to: "/services-page", label: "Servicios", show: "public" },
         { to: "/mis-citas", label: "Mis citas", show: [ROLES.CLIENTE, ROLES.EMPLEADO, ROLES.ADMIN] },
+        { to: "/empleado", label: "Mi espacio", show: [ROLES.EMPLEADO] },
         { to: "/admin", label: "Administración", show: [ROLES.ADMIN] },
     ];
 
@@ -80,14 +81,14 @@ export function Navbar() {
         >
             <div className="max-w-7xl mx-auto px-6 h-18 py-3 relative flex items-center justify-between">
                 
-                {/* ZONA IZQUIERDA: Logo */}
+                {/* ZONA IZQUIERDA, Logo */}
                 <div className="flex items-center gap-4 shrink-0 z-10">
                     <Link to="/" className="flex items-center gap-2 text-foreground">
                         <Logo markClassName="h-9 w-9 transition-transform duration-300 hover:-rotate-6" />
                     </Link>
                 </div>
 
-                {/* Navegación — centrada */}
+                {/* Navegación */}
                 <nav className="hidden md:flex items-center gap-1 absolute left-1/2 -translate-x-1/2">
                     {linksVisibles.map((link) => (
                         <NavLink
@@ -113,7 +114,7 @@ export function Navbar() {
                     ))}
                 </nav>
 
-                {/* ZONA DERECHA: Modo oscuro y Avatar siempre visible con su menú */}
+                {/* Zona derecha con modo oscuro y avatar siempre visible */}
                 <div className="hidden md:flex items-center gap-3 shrink-0 z-10">
                     {/* Botón de Modo Oscuro */}
                     <Button
@@ -130,7 +131,7 @@ export function Navbar() {
                         )}
                     </Button>
 
-                    {/* Avatar y Menú Desplegable (Siempre visible) */}
+                    {/* Avatar y Menú Desplegable */}
                     <div className="relative">
                         <img
                             id="avatarButton"
@@ -171,6 +172,17 @@ export function Navbar() {
                                                         className="block w-full p-2 hover:bg-muted hover:text-foreground rounded-md transition-colors"
                                                     >
                                                         Panel admin
+                                                    </Link>
+                                                </li>
+                                            )}
+                                            {hasRole(ROLES.EMPLEADO) && (
+                                                <li>
+                                                    <Link
+                                                        to="/empleado"
+                                                        onClick={() => setPerfilAbierto(false)}
+                                                        className="block w-full p-2 hover:bg-muted hover:text-foreground rounded-md transition-colors"
+                                                    >
+                                                        Mi espacio
                                                     </Link>
                                                 </li>
                                             )}

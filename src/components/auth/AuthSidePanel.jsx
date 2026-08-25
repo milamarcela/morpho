@@ -15,7 +15,7 @@ const INTERVALO_MS = 5500;
 
 /**
  * Panel lateral para las páginas de autenticación (login / registro).
- * Carrusel con crossfade automático de imágenes de marca + velo degradado.
+ * Carrusel con crossfade de imágenes de marca + velo degradado.
  */
 export function AuthSidePanel() {
     const [actual, setActual] = useState(0);
@@ -35,7 +35,7 @@ export function AuthSidePanel() {
             onMouseEnter={() => setPausado(true)}
             onMouseLeave={() => setPausado(false)}
         >
-            {/* Imágenes apiladas con crossfade */}
+            {/* Imágenes con crossfade */}
             {IMAGENES.map((img, i) => (
                 <img
                     key={img.src}
@@ -49,7 +49,7 @@ export function AuthSidePanel() {
                 />
             ))}
 
-            {/* Velo para legibilidad del texto */}
+            {/* Velo para que se lea el texto */}
             <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent pointer-events-none" />
 
             {/* Contenido sobre la imagen */}

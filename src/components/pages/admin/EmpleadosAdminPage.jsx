@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
-import { Loader2, PlusCircle, PowerOff, Power, Pencil, Eye, SearchX, Ban, CalendarClock } from "lucide-react";
+import { Loader2, PlusCircle, PowerOff, Power, Pencil, Eye, SearchX, Ban, CalendarClock, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ActivoBadge } from "@/components/ui/StatusBadge";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { AgendaEmpleadoPanel } from "@/components/ui/AgendaEmpleadoPanel";
-import { getEspecialidades, getUsuarios } from "@/components/services/catalogosService";
+import { getEspecialidades, getUsuarios, getHorariosAtencion } from "@/components/services/catalogosService";
 import { listarServiciosActivos } from "@/components/services/serviciosService";
 import {
     listarEmpleados,
@@ -30,6 +30,7 @@ export function EmpleadosAdminPage() {
     const [usuariosEmpleado, setUsuariosEmpleado] = useState([]);
     const [especialidades, setEspecialidades] = useState([]);
     const [serviciosActivos, setServiciosActivos] = useState([]);
+    const [horarios, setHorarios] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [busqueda, setBusqueda] = useState("");
@@ -52,16 +53,18 @@ export function EmpleadosAdminPage() {
         setLoading(true);
         setError("");
         try {
-            const [listaEmps, listaUsrs, esps, svcs] = await Promise.all([
+            const [listaEmps, listaUsrs, esps, svcs, horariosAtencion] = await Promise.all([
                 listarEmpleados(),
                 getUsuarios("Empleado"),
                 getEspecialidades(),
                 listarServiciosActivos(),
+                getHorariosAtencion().catch(() => []),
             ]);
             setEmpleados(Array.isArray(listaEmps) ? listaEmps : []);
             setUsuariosEmpleado(Array.isArray(listaUsrs) ? listaUsrs : []);
             setEspecialidades(Array.isArray(esps) ? esps : []);
             setServiciosActivos(Array.isArray(svcs) ? svcs : []);
+            setHorarios(Array.isArray(horariosAtencion) ? horariosAtencion : []);
         } catch (err) {
             setError(err.message || "No se pudieron cargar los empleados.");
         } finally {
@@ -94,13 +97,31 @@ export function EmpleadosAdminPage() {
         };
     }, [detalle, agendaFecha]);
 
-    /** Usuarios con rol Empleado que aún no tienen registro de empleado. */
+    /** Usuarios con rol Empleado que aún no tienen registro de empleado */
     const usuariosDisponibles = useMemo(() => {
         const asignados = new Set(empleados.map((e) => e.usuarioId));
         return usuariosEmpleado.filter(
             (u) => !asignados.has(u.id) || (modoEdicion && u.id === modoEdicion.usuarioId)
         );
     }, [usuariosEmpleado, empleados, modoEdicion]);
+
+    /** Horario de atención agrupado por día en orden del catálogo. */
+    const diasConHorario = useMemo(() => {
+        const mapa = new Map();
+        for (const h of horarios) {
+            if (!h.activo) continue;
+            const idDia = h.diaSemanaId ?? h.diaSemana?.id;
+            if (!mapa.has(idDia)) {
+                mapa.set(idDia, {
+                    nombre: h.diaSemana?.nombre ?? `Día ${idDia}`,
+                    orden: h.diaSemana?.numeroOrden ?? idDia,
+                    rangos: [],
+                });
+            }
+            mapa.get(idDia).rangos.push(`${h.horaInicio} – ${h.horaFin}`);
+        }
+        return [...mapa.values()].sort((a, b) => a.orden - b.orden);
+    }, [horarios]);
 
     function abrirCrear() {
         setModoEdicion(null);
@@ -128,7 +149,7 @@ export function EmpleadosAdminPage() {
             const completo = await getEmpleado(empleado.id);
             setDetalle(completo);
         } catch {
-            // Se muestra con los datos del listado si falla el detalle.
+            // Se muestra con los datos del listado si falla el detalle
             setDetalle(empleado);
         }
     }
@@ -263,7 +284,7 @@ export function EmpleadosAdminPage() {
                                     <td className="py-3.5 px-4 text-muted-foreground hidden md:table-cell">
                                         {especialidades.find((e) => e.id === emp.especialidadId)?.nombre ?? `#${emp.especialidadId}`}
                                     </td>
-                                    <td className="py-3.5 px-4 text-center font-mono">{emp.citas?.length ?? 0}</td>
+                                    <td className="py-3.5 px-4 text-center font-mono">{emp._count?.citas ?? emp.citas?.length ?? 0}</td>
                                     <td className="py-3.5 px-4">
                                         <ActivoBadge activo={emp.activo && (emp.usuario?.activo ?? true)} />
                                     </td>
@@ -291,7 +312,7 @@ export function EmpleadosAdminPage() {
                 </div>
             )}
 
-            {/* Modal crear / editar */}
+            {/* Modal crear y editar */}
             {modalAbierto && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 overflow-y-auto">
                     <form onSubmit={handleGuardar} className="bg-card border border-border rounded-2xl max-w-xl w-full p-6 shadow-xl space-y-4 my-8 animate-in fade-in zoom-in-95 duration-150">
@@ -436,7 +457,7 @@ export function EmpleadosAdminPage() {
                             <dt className="text-muted-foreground">Teléfono</dt>
                             <dd>{detalle.usuario?.telefono ?? "—"}</dd>
                             <dt className="text-muted-foreground">Citas asignadas</dt>
-                            <dd className="font-mono">{detalle.citas?.length ?? 0}</dd>
+                            <dd className="font-mono">{detalle._count?.citas ?? detalle.citas?.length ?? 0}</dd>
                         </dl>
 
                         {detalle.descripcion && <p className="text-sm text-foreground/90">{detalle.descripcion}</p>}
@@ -455,6 +476,25 @@ export function EmpleadosAdminPage() {
                                     {(detalle.servicios ?? []).length === 0 && <span className="text-xs text-muted-foreground">Sin servicios asignados.</span>}
                                 </div>
                             )}
+                        </div>
+
+                        <div>
+                            <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-2 flex items-center gap-1.5">
+                                <Clock className="h-3.5 w-3.5" /> Horario de atención
+                            </p>
+                            {diasConHorario.length === 0 ? (
+                                <p className="text-xs text-muted-foreground">No hay horarios de atención configurados.</p>
+                            ) : (
+                                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5">
+                                    {diasConHorario.map((d) => (
+                                        <li key={d.nombre} className="flex items-center justify-between gap-2 text-xs bg-muted/50 border border-border rounded-xl px-3 py-2">
+                                            <span className="text-muted-foreground">{d.nombre}</span>
+                                            <span className="font-mono font-semibold text-primary">{d.rangos.join(" · ")}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                            <p className="text-[11px] text-muted-foreground mt-1">El empleado atiende dentro del horario del establecimiento.</p>
                         </div>
 
                         <div>

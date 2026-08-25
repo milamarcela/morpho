@@ -54,7 +54,7 @@ export function ServicesPage() {
 
     const especialidades = Object.values(especialidadesMap);
 
-    // Filtro de búsqueda: busca por nombre de servicio o de especialidad
+    // Filtro de búsqueda, busca por nombre de servicio o de especialidad
     const searchLower = search.toLowerCase();
     const especialidadesFiltradas = especialidades
         .map((esp) => ({
@@ -76,7 +76,7 @@ export function ServicesPage() {
     useEffect(() => {
         if (!loading && especialidadSlug && especialidades.length > 0) {
             const elementId = `especialidad-${especialidadSlug}`;
-            // Coincidencia exacta; si falla, busca por coincidencia parcial del slug
+            // Coincidencia exacta, si falla, busca por coincidencia parcial del slug
             let targetElement = document.getElementById(elementId);
             if (!targetElement) {
                 const espCoincidente = especialidades.find((esp) => {

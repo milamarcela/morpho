@@ -170,8 +170,8 @@ export function ServiciosAdminPage() {
             setErroresForm((prev) => ({ ...prev, imagen: "Formato no permitido. Usa JPG, PNG o WEBP." }));
             return;
         }
-        if (archivo.size > 5 * 1024 * 1024) {
-            setErroresForm((prev) => ({ ...prev, imagen: "La imagen supera el tamaño máximo permitido." }));
+        if (archivo.size > 2 * 1024 * 1024) {
+            setErroresForm((prev) => ({ ...prev, imagen: "La imagen supera el máximo de 2 MB permitido." }));
             return;
         }
         setErroresForm((prev) => ({ ...prev, imagen: undefined }));

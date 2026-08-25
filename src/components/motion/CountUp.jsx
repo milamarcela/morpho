@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Contador animado que sube de 0 a `target` cuando el elemento
- * entra en el viewport. Soporta sufijo/prefijo (+, %, K...).
+ * Contador animado que sube de 0 a target cuando el elemento
+ * entra en el viewport
  */
 export function CountUp({
     target = 0,
@@ -34,7 +34,7 @@ export function CountUp({
                 const start = performance.now();
                 function tick(now) {
                     const progreso = Math.min((now - start) / duration, 1);
-                    // easeOutExpo para un final suave
+                    // easeOutExpo para un final suave, esto sirve para la transicion
                     const eased = progreso === 1 ? 1 : 1 - Math.pow(2, -10 * progreso);
                     setValor(target * eased);
                     if (progreso < 1) requestAnimationFrame(tick);

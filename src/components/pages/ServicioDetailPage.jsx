@@ -174,7 +174,7 @@ export function ServicioDetailPage() {
                 <div className="pointer-events-none absolute -bottom-40 -left-24 h-80 w-80 rounded-full bg-secondary/30 blur-3xl animate-pulse-glow" style={{ animationDelay: "2s" }} />
 
                 <div className="relative max-w-6xl mx-auto px-6 pt-10 pb-12 space-y-6">
-                    {/* Migas de pan */}
+                    {/* breadcrumbssss*/}
                     <Reveal variant="down" duration={700}>
                         <nav className="flex items-center gap-1.5 text-sm text-muted-foreground font-body flex-wrap">
                             <Link to="/" className="hover:text-primary transition-colors">Inicio</Link>

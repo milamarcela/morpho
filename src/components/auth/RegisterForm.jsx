@@ -116,7 +116,7 @@ export function RegisterForm({ className, ...props }) {
             ...prev,
             [id]: value,
         }));
-        // Si el campo ya tenía un error, lo revalidamos al escribir
+        // Si el campo ya tenía un error, revalidar al escribir
         setErrores((prev) =>
             prev[id] ? { ...prev, [id]: validarCampo(id, { ...valores, [id]: value }) } : prev
         );
@@ -140,8 +140,7 @@ export function RegisterForm({ className, ...props }) {
 
         setLoading(true);
         try {
-            // El API solo acepta null u omite los campos opcionales;
-            // una cadena vacía sería rechazada por sus validaciones.
+            // una cadena vacía sería rechazada por validaciones API
             await registrarCliente({
                 nombre: valores.nombre.trim(),
                 primerApellido: valores.primerApellido.trim(),
@@ -179,7 +178,7 @@ export function RegisterForm({ className, ...props }) {
                                 </p>
                             </div>
 
-                            {/* Alerta de Éxito utilizando tu componente Alert */}
+                            {/* Alerta de Éxito utilizando componente Alert */}
                             {exito && (
                                 <Alert className="mb-4 border-green-600 bg-green-50 text-green-900 dark:border-green-500 dark:bg-green-950/50 dark:text-green-200">
                                     <CheckCheckIcon className="text-green-600 dark:text-green-400" />
@@ -190,7 +189,7 @@ export function RegisterForm({ className, ...props }) {
                                 </Alert>
                             )}
 
-                            {/* Alerta de Error utilizando tu componente Alert (o la variante destructive si la prefieres) */}
+                            {/* Alerta de Error utilizando componente Alert */}
                             {error && (
                                 <Alert variant="destructive" className="mb-4">
                                     <AlertTitle className="font-bold">Error</AlertTitle>
@@ -350,7 +349,7 @@ export function RegisterForm({ className, ...props }) {
                         </FieldGroup>
                     </form>
 
-                    {/* Panel lateral con imagen de marca */}
+                    {/* Panel lateral con imagen*/}
                     <AuthSidePanel />
                 </CardContent>
             </Card>

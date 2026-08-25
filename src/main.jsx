@@ -30,6 +30,15 @@ const AgendaDiariaPage = lazyNamed(() => import('./components/pages/admin/Agenda
 const HorariosAdminPage = lazyNamed(() => import('./components/pages/admin/HorariosAdminPage'), 'HorariosAdminPage')
 const RestriccionesAdminPage = lazyNamed(() => import('./components/pages/admin/RestriccionesAdminPage'), 'RestriccionesAdminPage')
 
+// Panel del empleado: solo sus citas, su agenda y catálogos en lectura
+const EmpleadoLayout = lazyNamed(() => import('./components/layout/EmpleadoLayout'), 'EmpleadoLayout')
+const MisCitasEmpleadoPage = lazyNamed(() => import('./components/pages/empleado/MisCitasEmpleadoPage'), 'MisCitasEmpleadoPage')
+const CitaFormEmpleadoPage = lazyNamed(() => import('./components/pages/empleado/CitaFormEmpleadoPage'), 'CitaFormEmpleadoPage')
+const AgendaEmpleadoPage = lazyNamed(() => import('./components/pages/empleado/AgendaEmpleadoPage'), 'AgendaEmpleadoPage')
+const ServiciosEmpleadoPage = lazyNamed(() => import('./components/pages/empleado/ServiciosEmpleadoPage'), 'ServiciosEmpleadoPage')
+const AdicionalesEmpleadoPage = lazyNamed(() => import('./components/pages/empleado/AdicionalesEmpleadoPage'), 'AdicionalesEmpleadoPage')
+const EmpleadosEmpleadoPage = lazyNamed(() => import('./components/pages/empleado/EmpleadosEmpleadoPage'), 'EmpleadosEmpleadoPage')
+
 // Páginas de detalle legacy también fuera del bundle principal
 const ServiceDetailPage = lazyNamed(() => import('./components/pages/ServiceDetailPage'), 'ServiceDetailPage')
 const OrganizerDetailPage = lazyNamed(() => import('./components/pages/OrganizerServicePage'), 'OrganizerDetailPage')
@@ -90,6 +99,24 @@ createRoot(document.getElementById('root')).render(
             <Route path="empleados" element={<EmpleadosAdminPage />} />
             <Route path="horarios" element={<HorariosAdminPage />} />
             <Route path="restricciones" element={<RestriccionesAdminPage />} />
+          </Route>
+          <Route
+            path="/empleado"
+            element={
+              <ProtectedRoute roles={[ROLES.EMPLEADO]}>
+                <EmpleadoLayout />
+              </ProtectedRoute>
+            }
+          >
+            <Route index element={<Navigate to="/empleado/citas" replace />} />
+            <Route path="citas" element={<MisCitasEmpleadoPage />} />
+            <Route path="citas/nueva" element={<CitaFormEmpleadoPage key="nueva" />} />
+            <Route path="citas/:id/editar" element={<CitaFormEmpleadoPage />} />
+            <Route path="agenda" element={<AgendaEmpleadoPage />} />
+            <Route path="servicios" element={<ServiciosEmpleadoPage />} />
+            <Route path="adicionales" element={<AdicionalesEmpleadoPage />} />
+            <Route path="empleados" element={<EmpleadosEmpleadoPage />} />
+            <Route path="horarios" element={<HorariosAdminPage />} />
           </Route>
           <Route
             path="/login"

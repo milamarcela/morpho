@@ -14,7 +14,7 @@ export function HorariosAdminPage() {
             .finally(() => setLoading(false));
     }, []);
 
-    // Agrupar por día respetando el orden del catálogo.
+    // Agrupar por día respetando el orden del catálogo
     const porDia = horarios.reduce((acc, h) => {
         const key = h.diaSemana?.nombre ?? `Día ${h.diaSemanaId}`;
         (acc[key] ??= []).push(h);
