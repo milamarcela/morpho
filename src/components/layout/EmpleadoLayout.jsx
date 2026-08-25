@@ -6,6 +6,7 @@ import {
     PlusCircle,
     Users,
     Clock,
+    Ban,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +19,7 @@ const SECCIONES = [
     { to: "/empleado/adicionales", label: "Servicios adicionales", icon: PlusCircle },
     { to: "/empleado/empleados", label: "Empleados", icon: Users },
     { to: "/empleado/horarios", label: "Horarios", icon: Clock },
+    { to: "/empleado/restricciones", label: "Restricciones", icon: Ban },
 ];
 
 export function EmpleadoLayout() {

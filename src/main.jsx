@@ -117,6 +117,7 @@ createRoot(document.getElementById('root')).render(
             <Route path="adicionales" element={<AdicionalesEmpleadoPage />} />
             <Route path="empleados" element={<EmpleadosEmpleadoPage />} />
             <Route path="horarios" element={<HorariosAdminPage />} />
+            <Route path="restricciones" element={<RestriccionesAdminPage />} />
           </Route>
           <Route
             path="/login"
