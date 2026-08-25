@@ -1,18 +1,25 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<div align="center">
 
-Currently, two official plugins are available:
+<!-- Banner animado con tonos morados/lilas -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=b19ffb&height=200&section=header&text=%20%20&fontSize=38&fontColor=ffffff&animation=fadeIn&fontAlignY=40" width="100%" />
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+# Guía de Inicio de Sesión — Profe Nathalie
 
-## React Compiler
+¡Hola, profe! Bienvenida. A continuación se detallan las credenciales necesarias para acceder a los distintos roles dentro de la plataforma
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+---
 
-Note: This will impact Vite dev & build performances.
+## 🌸 Credenciales de Acceso
 
-## Expanding the ESLint configuration
+| Rol | Correo Electrónico | Contraseña |
+| :--- | :--- | :--- |
+| Administrador | `mila@gmail.com` | `Camila1234` |
+| Cliente | `nathaliepaniagua@cliente.com` | `Holaprofe1234` |
+| Empleado | `perroperron@gmail.com` | `Camila1234` |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+>  **Nota para el rol de cliente:** También tiene la opción de registrar un usuario nuevo directamente desde la pantalla de registro si desea probar ese flujo
+
+---
+
+ *¡Gracias por revisar el proyecto!* ✨
